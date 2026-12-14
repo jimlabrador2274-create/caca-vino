@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin</title>
+<style>
+:root{--bg:#eaf6ff;--card:#fff;--ink:#17324f;--mut:#5b6f85;--line:#b9d3ea;--acc:#2f7fd1;--bad:#b3264a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a26;--card:#17273a;--ink:#e6f0fa;--mut:#9fb3c8;--line:#2c4560;--acc:#6fb1ff;--bad:#ff7a98}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+main{max-width:560px;margin:0 auto}
+h1{font-size:24px;margin:8px 0 16px}h2{font-size:18px;margin:0 0 10px}
+section,details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea,button{font:inherit;width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+button{background:var(--acc);color:#fff;border:0;font-weight:600;cursor:pointer;margin-top:12px}
+button.sec{background:transparent;color:var(--bad);border:1px solid var(--bad);width:auto;padding:6px 12px;margin:0}
+button:disabled{opacity:.55}
+#st{min-height:1.5em;margin:8px 0;font-size:14px}.err{color:var(--bad)}
+.th{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.th img{width:72px;height:72px;object-fit:cover;border-radius:6px}
+.post{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.post small{color:var(--mut);display:block}.post p{margin:2px 0;white-space:pre-line;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}.chk input{width:auto}
+:focus-visible{outline:3px solid #f2c14e}
+</style></head><body><main>
+<h1>Admin</h1>
+<details id="cfgBox" open><summary>1. Sambungkan ke GitHub</summary>
+<div class="row"><div><label for="o">Username GitHub</label><input id="o" autocomplete="off" autocapitalize="none"></div>
+<div><label for="r">Nama repo</label><input id="r" autocomplete="off" autocapitalize="none"></div></div>
+<div class="row"><div><label for="b">Branch</label><input id="b" value="main" autocapitalize="none"></div>
+<div><label for="pw">Sandi situs</label><input id="pw" type="password" autocomplete="off"></div></div>
+<label for="t">Token GitHub (akses ke repo ini saja)</label><input id="t" type="password" autocomplete="off">
+<div class="chk"><input id="ing" type="checkbox"><label for="ing" style="margin:0">Ingat di perangkat ini</label></div>
+<button id="con">Sambungkan</button>
+<p style="font-size:13px;color:var(--mut)">Token: GitHub → Settings → Developer settings → Fine-grained tokens → pilih repo ini saja → izin <b>Contents: Read and write</b>. Token hanya disimpan di perangkat ini jika dicentang, dan tidak pernah ikut tersimpan di situs.</p></details>
+<div id="st" role="status" aria-live="polite"></div>
+<section id="comp" hidden><h2>2. Tambah konten</h2>
+<label for="sec">Tampil di halaman</label><select id="sec"><option value="kenangan">Our memories (foto + keterangan)</option><option value="albumVino">Album Vino (foto)</option><option value="albumCaca">Album Caca (foto)</option><option value="aboutVino">About Vino (tambah teks)</option><option value="aboutCaca">About Caca (tambah teks)</option></select>
+<label for="tx">Teks</label><textarea id="tx" placeholder="Tulis sesuatu…"></textarea>
+<div id="phBox"><label for="ph">Foto (boleh lebih dari satu)</label><input id="ph" type="file" accept="image/*" multiple>
+<div class="th" id="th"></div></div>
+<button id="pub">Simpan ke situs</button></section>
+<section id="lst" hidden><h2>Konten yang sudah ditambahkan</h2><div id="ls"></div></section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+const b64e=u=>{const a=new Uint8Array(u);let s='';for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let cfg=null,key=null,idx=null,idxSha=null,fotos=[];
+const LBL={kenangan:'Our memories',albumVino:'Album Vino',albumCaca:'Album Caca',aboutVino:'About Vino',aboutCaca:'About Caca'};
+const say=(m,bad)=>{const e=$('st');e.textContent=m;e.className=bad?'err':''};
+try{const s=JSON.parse(localStorage.getItem('adm')||'null');if(s){['o','r','b','t','pw'].forEach(k=>$(k).value=s[k]||'');$('ing').checked=true}}catch(e){}
+const api=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.o}/${cfg.r}/contents/${p}`+(o.q===false?'':`?ref=${encodeURIComponent(cfg.b)}`),{method:o.m||'GET',headers:{Authorization:'Bearer '+cfg.t,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json'},body:o.b?JSON.stringify(o.b):undefined});
+const mk=async(pw,salt)=>{const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+const seal=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(o)));return{iv:b64e(iv),ct:b64e(ct)}};
+const open=async o=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(o.iv)},key,b64d(o.ct))));
+const put=(p,obj,sha)=>api(p,{m:'PUT',q:false,b:{message:'update',content:b64e(enc.encode(JSON.stringify(obj))),branch:cfg.b,...(sha?{sha}:{})}});
+async function saveIdx(){const r=await put('posts/index.json',idx,idxSha);if(!r.ok)throw new Error('Gagal menyimpan daftar ('+r.status+'). Muat ulang lalu coba lagi.');idxSha=(await r.json()).content.sha}
+async function connect(){
+cfg={o:$('o').value.trim(),r:$('r').value.trim(),b:$('b').value.trim()||'main',t:$('t').value.trim()};const pw=$('pw').value;
+if(!cfg.o||!cfg.r||!cfg.t||!pw)return say('Lengkapi semua kolom.',1);
+$('con').disabled=true;say('Menyambung…');
+try{
+const r=await api('posts/index.json');
+if(r.status===404){const salt=crypto.getRandomValues(new Uint8Array(16));key=await mk(pw,salt);idx={v:1,salt:b64e(salt),check:await seal({ok:1}),posts:[]};idxSha=null;
+ const t=await api('');if(t.status===401||t.status===403||t.status===404)throw new Error('Token/repo tidak cocok ('+t.status+').')}
+else if(r.ok){const j=await r.json();idxSha=j.sha;idx=JSON.parse(dec.decode(b64d(j.content.replace(/\n/g,''))));key=await mk(pw,b64d(idx.salt));
+ try{await open(idx.check)}catch(e){throw new Error('Sandi tidak sama dengan sandi yang dipakai sebelumnya.')}}
+else throw new Error('Gagal terhubung ('+r.status+'). Cek username, repo, dan token.');
+try{if($('ing').checked)localStorage.setItem('adm',JSON.stringify({...cfg,pw}));else localStorage.removeItem('adm')}catch(e){}
+$('comp').hidden=$('lst').hidden=false;$('cfgBox').open=false;say('Tersambung.');await render()
+}catch(e){say(e.message||'Gagal.',1);$('comp').hidden=$('lst').hidden=true}
+$('con').disabled=false}
+async function render(){const box=$('ls');box.textContent='';
+if(!idx.posts.length){box.textContent='Belum ada update.';return}
+for(const p of idx.posts){const d=document.createElement('div');d.className='post';const l=document.createElement('div');
+let teks='(tidak bisa dibaca)',n=0,o_s='';
+try{const r=await api('posts/'+p.id+'.json',{raw:1});const o=await open(await r.json());teks=o.t||'(tanpa teks)';n=(o.i||[]).length;o_s=o.s||'kenangan'}catch(e){}
+const s=document.createElement('small');s.textContent=(LBL[o_s]||'Our memories')+' · '+new Date(p.ts).toLocaleString('id-ID')+(n?' · '+n+' foto':'');
+const pp=document.createElement('p');pp.textContent=teks.length>120?teks.slice(0,120)+'…':teks;l.append(s,pp);
+const x=document.createElement('button');x.className='sec';x.textContent='Hapus';x.onclick=()=>hapus(p.id,x);d.append(l,x);box.append(d)}}
+async function hapus(id,btn){if(!confirm('Hapus update ini?'))return;btn.disabled=true;say('Menghapus…');
+try{const old=idx.posts;idx.posts=old.filter(p=>p.id!==id);await saveIdx();
+const g=await api('posts/'+id+'.json');if(g.ok){const j=await g.json();await api('posts/'+id+'.json',{m:'DELETE',q:false,b:{message:'hapus',sha:j.sha,branch:cfg.b}})}
+say('Terhapus. Situs ikut berubah dalam 1–2 menit.');await render()}catch(e){say(e.message,1);btn.disabled=false}}
+async function kecil(f){let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}
+const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,k=Math.min(1,1000/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
+$('ph').onchange=async e=>{fotos=[];const th=$('th');th.textContent='';say('Memproses foto…');
+try{for(const f of e.target.files){const u=await kecil(f);fotos.push(u);const im=document.createElement('img');im.alt='';im.src=u;th.append(im)}say(fotos.length?fotos.length+' foto siap.':'')}catch(x){say('Foto tidak bisa dibaca.',1)}};
+$('sec').onchange=()=>{$('phBox').hidden=$('sec').value.startsWith('about')};
+$('pub').onclick=async()=>{const t=$('tx').value.trim(),sc=$('sec').value,ab=sc.startsWith('about');if(ab&&!t)return say('Isi teksnya dulu.',1);if(!ab&&!t&&!fotos.length)return say('Isi teks atau pilih foto dulu.',1);
+$('pub').disabled=true;say('Mengenkripsi dan mengunggah…');
+try{const id=Date.now().toString(36)+crypto.getRandomValues(new Uint32Array(1))[0].toString(36);const ts=Date.now();
+const r=await put('posts/'+id+'.json',await seal({s:sc,t,i:ab?[]:fotos,ts}));if(!r.ok)throw new Error('Gagal mengunggah ('+r.status+').');
+idx.posts=[{id,ts},...idx.posts];await saveIdx();
+$('tx').value='';$('ph').value='';$('th').textContent='';fotos=[];say('Tersimpan. Muncul di situs dalam 1–2 menit.');await render()}catch(e){say(e.message,1)}
+$('pub').disabled=false};
+$('con').onclick=connect;
+})();
+</script></main></body></html>
