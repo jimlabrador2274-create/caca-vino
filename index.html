@@ -3,42 +3,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>For Caca</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#bcdfff"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#cfe9ff"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:20px;font:18px/1.6 Georgia,serif;color:#17324f;text-align:center;background:linear-gradient(rgba(234,246,255,.55),rgba(234,246,255,.72)),url("img/bg.jpg") center/cover fixed no-repeat}
+body{margin:0;min-height:100vh;padding:20px;font:18px/1.6 Georgia,serif;color:#17324f;text-align:center;background:linear-gradient(160deg,#cfe9ff 0%,#ffffff 50%,#ffd3e6 100%);background-attachment:fixed}
 [hidden]{display:none!important}
-h1{font-family:Caveat,cursive;font-size:44px;margin:10px 0 6px}
-h2{font-size:26px;font-weight:bold;margin:18px 0 10px;text-align:left}
-p{margin:0 0 16px}
+#deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#deco span{position:absolute;color:#ff8fb8;opacity:.35}
+.wrap{position:relative;z-index:1;width:100%;max-width:520px;margin:0 auto}
 input,textarea,select,button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #5b93c7;background:#fff;color:#17324f}
 input,textarea,select{width:100%;margin-bottom:10px}
+textarea{min-height:90px;resize:vertical}
 button{cursor:pointer;background:#fffc}
 button:disabled{opacity:.6}
 a{color:#17324f;cursor:pointer;text-decoration:underline}
 :focus-visible{outline:3px solid #f2c14e}
-.wrap{width:100%;max-width:520px;margin:0 auto}
-#auth{display:grid;place-items:center;min-height:90vh}
-.login{width:100%;max-width:340px}
-.login h1{font-family:Georgia,serif;font-weight:bold;font-size:34px;margin:0 0 10px}
-.login p{font-size:20px;margin:0 0 18px}
-.login input{margin-bottom:12px;padding:14px 16px}
-.login button{width:100%;padding:14px;font-size:20px;margin-top:4px}
-.sh{display:flex;gap:8px;justify-content:center;align-items:center;font-size:15px;margin:0 0 12px;cursor:pointer}.sh input{width:auto;margin:0}
-.err{color:#b3264a;min-height:1.6em;margin-top:10px}
-.bar{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;text-align:left}
-#who{font-size:24px;font-weight:bold}
+.small{width:auto;padding:6px 12px;font-size:14px}
+.err{color:#b3264a;min-height:1.6em;margin-top:8px}
+.bar{position:relative;display:flex;justify-content:flex-end;align-items:center;margin:14px 0 6px}
 #gear{width:auto;padding:8px 14px;font-size:22px;border-radius:14px}
-.bar{position:relative}
-.panel{position:absolute;right:0;top:78px;z-index:5;background:#fffd;border:1px solid #5b93c7;border-radius:14px;padding:8px;min-width:200px;box-shadow:0 6px 18px #17324f22;text-align:left}
+.panel{position:absolute;right:0;top:64px;z-index:5;background:#fffd;border:1px solid #5b93c7;border-radius:14px;padding:8px;min-width:200px;box-shadow:0 6px 18px #17324f22;text-align:left}
 .panel button{display:block;width:100%;margin-top:6px;font-size:16px;padding:9px 12px}
+.ptitle{font-family:Caveat,cursive;font-weight:700;font-size:50px;line-height:1.1;text-align:center;margin:10px 0 4px}
+.psub{text-align:center;font-size:19px;margin:0 0 18px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .card-btn{background:#fffa;border:1px solid #5b93c7;border-radius:14px;padding:8px 8px 12px;font:18px Georgia,serif;color:#17324f}
 .card-btn img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:#dfeeff}
-.letter{width:100%;margin-top:10px;background:#fffa;border:1px solid #5b93c7;border-radius:14px;padding:14px;font:20px Georgia,serif}
 .subtitle{margin-top:10px}
 .pinbar{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:26px 0 22px}
 .pinbox{height:52px;border:2px solid #5b93c7;border-radius:10px;background:#fff}
@@ -47,21 +40,28 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 .keys button{height:72px;font:700 34px Caveat,cursive;padding:0}
 .keys button.blank{visibility:hidden}
 .pinerr{color:#b3264a;min-height:1.6em;margin:8px 0}
-.mainmenu{width:auto;padding:12px 26px;margin-top:18px;font-size:19px}
-.feed{text-align:left}
-.post{background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:14px;margin-bottom:14px}
 .post{background:#eef4f7;border-radius:4px;padding:12px 12px 18px;margin:24px 10px;box-shadow:0 6px 14px #17324f40;transform:rotate(-2.5deg);text-align:left}
 .post:nth-child(even){transform:rotate(2.5deg)}
-.post img{width:100%;margin:0 0 12px;display:block;border-radius:0}
+.post img{width:100%;margin:0 0 12px;display:block}
 .ptext{font-family:Caveat,cursive;font-size:24px;line-height:1.3;color:#17324f;white-space:pre-wrap}
-.post textarea{font-family:Caveat,cursive;font-size:22px;margin-top:6px}
+.feed{text-align:left}
+.acard{background:#ffffffd9;border:1px solid #9cc4e8;border-radius:18px;padding:18px;text-align:left;box-shadow:0 8px 20px #3a6ea51a}
+.alabel{font-weight:bold;letter-spacing:.5px;font-size:16px;margin:12px 0 6px;color:#4a6b8a}
+.savebtn{width:100%;padding:14px;border:none;border-radius:14px;color:#fff;font-weight:bold;font-size:18px;background:linear-gradient(90deg,#3d7fd1,#c83f7a);margin-top:14px}
+.aitem{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #d6e6f3;padding:12px 0;text-align:left}
+.aitem img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.urow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:10px}
 .heart{position:fixed;pointer-events:none;font-size:24px;transform:translate(-50%,-50%);animation:floatUp 1s ease-out forwards;z-index:99}
 @keyframes floatUp{to{transform:translate(-50%,-160%);opacity:0}}
-.meta{font-size:13px;opacity:.7;margin-top:6px}
-.small{width:auto;padding:5px 10px;font-size:14px;margin-top:8px}
-.urow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:10px}
-#compose{text-align:left;background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:14px;margin-bottom:16px}
+#auth{display:grid;place-items:center;min-height:90vh}
+.login{width:100%;max-width:340px}
+.login h1{font-family:Georgia,serif;font-weight:bold;font-size:34px;margin:0 0 10px}
+.login p{font-size:20px;margin:0 0 18px}
+.login input{margin-bottom:12px;padding:14px 16px}
+.login button{width:100%;padding:14px;font-size:20px;margin-top:4px}
+.sh{display:flex;gap:8px;justify-content:center;align-items:center;font-size:15px;margin:0 0 12px;cursor:pointer}.sh input{width:auto;margin:0}
 </style></head><body>
+<div id="deco"></div>
 
 <div id="auth" class="wrap"><div class="login">
 <h1>🔒 For Caca</h1>
@@ -75,14 +75,15 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 </div></div>
 
 <div id="app" class="wrap" hidden>
-<div class="bar"><span></span><button id="gear" aria-label="Settings">⚙</button>
+<div class="bar"><button id="gear" aria-label="Settings">⚙</button>
 <div id="menu" class="panel" hidden>
+<button id="admin-btn" hidden>Admin</button>
 <button id="own-btn" hidden>Manage accounts</button>
 <button id="out">Sign out</button>
 </div></div>
 
 <section id="home" hidden>
-<h1>For Caca</h1>
+<h1 style="font-family:Caveat,cursive;font-size:44px;margin:10px 0 6px">For Caca</h1>
 <p class="subtitle">From Vino. What would you like to see?</p>
 <div class="cards">
 <button class="card-btn" data-s="memories"><img src="img/memories.webp" alt="">Our memories</button>
@@ -92,7 +93,7 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 </section>
 
 <section id="pin" hidden>
-<h1>For Caca</h1>
+<h1 style="font-family:Caveat,cursive;font-size:44px;margin:10px 0 6px">For Caca</h1>
 <p>From Vino. Enter our anniversary date</p>
 <div class="pinbar" id="boxes"></div>
 <div class="keys" id="keys"></div>
@@ -100,23 +101,33 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 </section>
 
 <section id="content" hidden>
-<h2 id="ctitle"></h2>
-<div id="compose" hidden>
-<select id="sel">
-<option value="memories">Our memories</option>
-<option value="vino">About Vino</option>
-<option value="caca">About Caca</option>
-</select>
-<textarea id="tx" placeholder="Write something..."></textarea>
-<input id="ph" type="file" accept="image/*">
-<button id="post">Post</button>
-<div class="err" id="perr"></div>
-</div>
+<h2 id="ctitle" class="ptitle"></h2>
+<p id="csub" class="psub" hidden></p>
 <div class="feed" id="feed"></div>
 </section>
 
+<section id="admin" hidden>
+<h2 class="ptitle">Admin</h2>
+<div class="acard">
+<div class="alabel">Show on page</div>
+<select id="sel">
+<option value="memories">Our memories (photo + caption)</option>
+<option value="vino">About Vino</option>
+<option value="caca">About Caca</option>
+</select>
+<div class="alabel">Text</div>
+<textarea id="tx" placeholder="Write something..."></textarea>
+<div class="alabel">Photos (one or more)</div>
+<input id="ph" type="file" accept="image/*" multiple>
+<button id="post" class="savebtn">Save to site</button>
+<div class="err" id="perr"></div>
+</div>
+<div class="alabel" style="margin-top:22px;text-align:left">Added content</div>
+<div class="acard" style="padding:6px 18px"><div id="alist"></div></div>
+</section>
+
 <section id="own" hidden>
-<h2>Manage accounts</h2>
+<h2 class="ptitle">Manage accounts</h2>
 <div id="ul"></div>
 </section>
 </div>
@@ -137,6 +148,16 @@ let reg=false,isReg=false,unsubs=[],me=null,posts=[],target="memories",pinBuf=""
 const MSG={"auth/email-already-in-use":"Username is already taken.","auth/invalid-credential":"Wrong username or password.","auth/weak-password":"Password must be at least 6 characters.","auth/too-many-requests":"Too many attempts, try again later.","permission-denied":"Not allowed."};
 const errText=(e,t="err")=>$(t).textContent=MSG[e.code]||e.message||"Something went wrong.";
 
+// ---------- latar hati ----------
+const deco=$("deco");
+for(let i=0;i<18;i++){const h=document.createElement("span");h.textContent=i%2?"♥":"♡";
+ h.style.left=Math.random()*100+"%";h.style.top=Math.random()*100+"%";
+ h.style.fontSize=(14+Math.random()*22)+"px";h.style.transform="rotate("+(Math.random()*40-20)+"deg)";deco.append(h)}
+document.addEventListener("pointerdown",e=>{const col=["#ff7aa2","#ff5c8a","#ffa3c1"];
+ for(let i=0;i<3;i++){const h=document.createElement("span");h.className="heart";h.textContent="♥";
+  h.style.left=(e.clientX+(Math.random()*30-15))+"px";h.style.top=(e.clientY+(Math.random()*8-4))+"px";h.style.color=col[i];
+  document.body.append(h);setTimeout(()=>h.remove(),1100)}});
+
 // ---------- login ----------
 $("sw").onclick=()=>{isReg=!isReg;$("go").textContent=isReg?"Create account":"Sign in";$("sw").textContent=isReg?"Already have an account? Sign in":"Don't have an account? Create account";$("mode").textContent=isReg?"Create an account (lowercase letters, numbers, _ or .)":"Sign in to continue.";$("err").textContent=""};
 $("sh").onchange=e=>$("pw").type=e.target.checked?"text":"password";
@@ -150,10 +171,15 @@ $("go").onclick=async()=>{
   else await signInWithEmailAndPassword(auth,u+DOM,p);
  }catch(e){reg=false;errText(e)}
  $("go").disabled=false};
+$("out").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,u=>{if(reg)return;u?boot(u):logoutUI()});
 
 function logoutUI(){unsubs.forEach(f=>f());unsubs=[];me=null;posts=[];$("auth").hidden=false;$("app").hidden=true;$("pw").value=""}
-function view(id,push=true){["home","pin","content","own"].forEach(v=>$(v).hidden=v!==id);$("menu").hidden=true;if(push)history.pushState({v:id},"")}
+function view(id,push=true){
+ ["home","pin","content","admin","own"].forEach(v=>$(v).hidden=v!==id);
+ $("menu").hidden=true;
+ if(push)history.pushState({v:id},"");
+}
 window.addEventListener("popstate",e=>view((e.state&&e.state.v)||"home",false));
 history.replaceState({v:"home"},"");
 
@@ -163,22 +189,18 @@ async function boot(user){
  const un=s.data().username;
  const role=un===OWNER?"owner":(un===ADMIN2||s.data().role==="admin")?"admin":"user";
  me={uid:user.uid,un,role};
-  $("own-btn").hidden=role!=="owner";
- $("compose").hidden=role==="user";
+ $("admin-btn").hidden=role==="user";
+ $("own-btn").hidden=role!=="owner";
  $("auth").hidden=true;$("app").hidden=false;$("err").textContent="";
  view("home",false);
- unsubs.push(onSnapshot(query(collection(db,"posts"),orderBy("ts","desc")),snap=>{posts=[];snap.forEach(d=>posts.push({id:d.id,...d.data()}));renderFeed()},e=>console.error(e)));
+ unsubs.push(onSnapshot(query(collection(db,"posts"),orderBy("ts","desc")),snap=>{
+  posts=[];snap.forEach(d=>posts.push({id:d.id,...d.data()}));renderFeed();renderAdmin()},e=>console.error(e)));
  if(role==="owner")unsubs.push(onSnapshot(collection(db,"users"),renderUsers));
 }
 
-document.addEventListener("pointerdown",e=>{const col=["#ff7aa2","#ff5c8a","#ffa3c1"];
- for(let i=0;i<3;i++){const h=document.createElement("span");h.className="heart";h.textContent="♥";
-  h.style.left=(e.clientX+(Math.random()*30-15))+"px";h.style.top=(e.clientY+(Math.random()*8-4))+"px";h.style.color=col[i];
-  document.body.append(h);setTimeout(()=>h.remove(),1100)}});
-
 // ---------- navigasi ----------
 $("gear").onclick=()=>$("menu").hidden=!$("menu").hidden;
-$("out").onclick=()=>signOut(auth);
+$("admin-btn").onclick=()=>view("admin");
 $("own-btn").onclick=()=>view("own");
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{target=b.dataset.s;pinBuf="";drawPin();$("pinerr").textContent="";view("pin")});
 
@@ -200,9 +222,10 @@ const boxes=$("boxes");for(let i=0;i<8;i++){const d=document.createElement("div"
  $("keys").append(b)});
 function drawPin(){[...boxes.children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length))}
 
-// ---------- konten ----------
+// ---------- album ----------
 function openContent(){
- $("ctitle").textContent=SECTIONS[target];$("sel").value=target;
+ $("ctitle").textContent=SECTIONS[target];
+ $("csub").hidden=target!=="memories";$("csub").textContent="Together since November 19, 2026";
  view("content");renderFeed();
 }
 function renderFeed(){
@@ -213,23 +236,11 @@ function renderFeed(){
  list.forEach(p=>{
   const c=document.createElement("div");c.className="post";
   if(p.photo){const i=document.createElement("img");i.src=p.photo;c.append(i)}
-  const t=document.createElement("div");t.className="ptext";t.textContent=p.text||"";c.append(t);
-  const canEdit=me&&(me.role==="owner"||(me.role==="admin"&&p.uid===me.uid));
-  if(canEdit){
-   const act=document.createElement("div");act.style.cssText="display:flex;gap:8px;margin-top:8px";
-   const ed=document.createElement("button");ed.className="small";ed.textContent="Edit";
-   const del=document.createElement("button");del.className="small";del.textContent="Delete";
-   del.onclick=()=>confirm("Delete this post?")&&deleteDoc(doc(db,"posts",p.id));
-   ed.onclick=()=>{
-    const ta=document.createElement("textarea");ta.value=p.text||"";
-    const sv=document.createElement("button");sv.className="small";sv.textContent="Save";
-    sv.onclick=async()=>{try{await updateDoc(doc(db,"posts",p.id),{text:ta.value.trim()})}catch(e){errText(e,"perr")}};
-    t.hidden=true;ed.hidden=true;c.insertBefore(ta,act);act.append(sv);
-   };
-   act.append(ed,del);c.append(act);
-  }
+  if(p.text){const t=document.createElement("div");t.className="ptext";t.textContent=p.text;c.append(t)}
   f.append(c)});
 }
+
+// ---------- admin ----------
 async function shrink(file){
  const url=URL.createObjectURL(file);
  try{
@@ -239,6 +250,65 @@ async function shrink(file){
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",.72);
  }finally{URL.revokeObjectURL(url)}
+}
+$("post").onclick=async()=>{
+ $("perr").textContent="";
+ const t=$("tx").value.trim(),files=[...$("ph").files];
+ if(!t&&!files.length)return $("perr").textContent="Write some text or pick a photo.";
+ $("post").disabled=true;
+ try{
+  const sec=$("sel").value;
+  if(!files.length){
+   await addDoc(collection(db,"posts"),{text:t,s:sec,by:me.un,uid:me.uid,ts:serverTimestamp()});
+  }else{
+   for(let i=0;i<files.length;i++){
+    const photo=await shrink(files[i]);
+    if(photo.length>900000)throw{message:"A photo is too large. Try a smaller one."};
+    await addDoc(collection(db,"posts"),{text:i===0?t:"",s:sec,photo,by:me.un,uid:me.uid,ts:serverTimestamp()});
+   }
+  }
+  $("tx").value="";$("ph").value="";$("perr").textContent="Saved.";
+ }catch(e){errText(e,"perr")}
+ $("post").disabled=false};
+
+function renderAdmin(){
+ const l=$("alist");if(!me)return;l.textContent="";
+ const mine=posts.filter(p=>me.role==="owner"||p.uid===me.uid);
+ if(!mine.length){l.textContent="Nothing added yet.";l.style.padding="12px 0";return}
+ mine.forEach(p=>{
+  const row=document.createElement("div");row.className="aitem";
+  if(p.photo){const im=document.createElement("img");im.src=p.photo;row.append(im)}
+  const info=document.createElement("div");info.style.flex="1";
+  const lab=document.createElement("div");lab.style.cssText="font-size:14px;opacity:.7";lab.textContent=SECTIONS[p.s||"memories"]+" · "+p.by;
+  const tx=document.createElement("div");tx.textContent=p.text?(p.text.length>60?p.text.slice(0,60)+"…":p.text):"(photo only)";
+  info.append(lab,tx);
+  const btns=document.createElement("div");btns.style.cssText="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end";
+  const ed=document.createElement("button");ed.className="small";ed.textContent="Edit";
+  ed.onclick=()=>{
+   const ta=document.createElement("textarea");ta.value=p.text||"";
+   const sv=document.createElement("button");sv.className="small";sv.textContent="Save";
+   sv.onclick=async()=>{try{await updateDoc(doc(db,"posts",p.id),{text:ta.value.trim()})}catch(e){errText(e,"perr")}};
+   info.replaceChildren(lab,ta);btns.replaceChildren(sv);
+  };
+  const del=document.createElement("button");del.className="small";del.textContent="Delete";
+  del.onclick=()=>confirm("Delete this post?")&&deleteDoc(doc(db,"posts",p.id));
+  btns.append(ed,del);
+  row.append(info,btns);l.append(row);
+ });
+}
+
+// ---------- kelola akun (owner) ----------
+function renderUsers(snap){
+ const l=$("ul");l.textContent="";
+ snap.forEach(d=>{const u=d.data();if(u.username===OWNER)return;
+  const r=document.createElement("div");r.className="urow";
+  const n=document.createElement("span");n.textContent=u.username+" ("+(u.username===ADMIN2?"admin":u.role)+")";r.append(n);
+  const g=document.createElement("span");
+  if(u.username!==ADMIN2){const b=document.createElement("button");b.className="small";b.textContent=u.role==="admin"?"Make user":"Make admin";
+   b.onclick=()=>updateDoc(doc(db,"users",d.id),{role:u.role==="admin"?"user":"admin"});g.append(b)}
+  const x=document.createElement("button");x.className="small";x.textContent="Delete";x.style.marginLeft="6px";
+  x.onclick=()=>confirm("Delete account "+u.username+"?")&&deleteDoc(doc(db,"users",d.id));g.append(x);r.append(g);l.append(r)});
+ if(!l.children.length)l.textContent="No other users yet.";
 }
 </script>
 </body></html>
