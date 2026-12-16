@@ -8,11 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box}
+:root{color-scheme:light}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,a,.card-btn{-webkit-user-select:none;user-select:none}
 body{margin:0;min-height:100vh;padding:20px;font:18px/1.6 Georgia,serif;color:#17324f;text-align:center;background:linear-gradient(160deg,#cfe9ff 0%,#ffffff 50%,#ffd3e6 100%);background-attachment:fixed}
 [hidden]{display:none!important}
 #deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#deco span{position:absolute;color:#ff8fb8;opacity:.35}
+#deco span{position:absolute;color:#ff8fb8;opacity:.35;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0) rotate(0)}to{transform:translateY(-22px) rotate(12deg)}}
+.card-btn:active{transform:scale(.96);transition:transform .15s}
+.ptitle{text-shadow:0 0 14px #ffffffcc,0 2px 6px #ff9fc055}
 .wrap{position:relative;z-index:1;width:100%;max-width:520px;margin:0 auto}
 input,textarea,select,button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #5b93c7;background:#fff;color:#17324f}
 input,textarea,select{width:100%;margin-bottom:10px}
@@ -53,7 +57,7 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 .aitem img{width:56px;height:56px;object-fit:cover;border-radius:8px}
 .urow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:10px}
 .heart{position:fixed;pointer-events:none;font-size:24px;transform:translate(-50%,-50%);animation:floatUp 1s ease-out forwards;z-index:99}
-@keyframes floatUp{to{transform:translate(-50%,-160%);opacity:0}}
+@keyframes floatUp{0%{transform:translate(-50%,-50%) scale(.6)}60%{transform:translate(-50%,-150%) scale(1.1)}100%{transform:translate(-50%,-220%) scale(.8);opacity:0}}
 #auth{display:grid;place-items:center;min-height:90vh}
 .login{width:100%;max-width:340px}
 .login h1{font-family:Georgia,serif;font-weight:bold;font-size:34px;margin:0 0 10px}
@@ -154,10 +158,11 @@ const deco=$("deco");
 for(let i=0;i<18;i++){const h=document.createElement("span");h.textContent=i%2?"♥":"♡";
  h.style.left=Math.random()*100+"%";h.style.top=Math.random()*100+"%";
  h.style.fontSize=(14+Math.random()*22)+"px";h.style.transform="rotate("+(Math.random()*40-20)+"deg)";deco.append(h)}
-document.addEventListener("pointerdown",e=>{const col=["#ff7aa2","#ff5c8a","#ffa3c1"];
- for(let i=0;i<3;i++){const h=document.createElement("span");h.className="heart";h.textContent="♥";
-  h.style.left=(e.clientX+(Math.random()*30-15))+"px";h.style.top=(e.clientY+(Math.random()*8-4))+"px";h.style.color=col[i];
-  document.body.append(h);setTimeout(()=>h.remove(),1100)}});
+document.addEventListener("pointerdown",e=>{const col=["#ff7aa2","#ff5c8a","#ffa3c1","#ff3d7f","#ffc2d9"];const sym=["♥","♥","♡","💕"];
+ for(let i=0;i<5;i++){const h=document.createElement("span");h.className="heart";h.textContent=sym[i%sym.length];
+  h.style.left=(e.clientX+(Math.random()*60-30))+"px";h.style.top=(e.clientY+(Math.random()*20-10))+"px";h.style.color=col[i];
+  h.style.fontSize=(18+Math.random()*12)+"px";h.style.animationDelay=(Math.random()*0.15)+"s";
+  document.body.append(h);setTimeout(()=>h.remove(),1300)}});
 
 // ---------- login ----------
 $("sw").onclick=()=>{isReg=!isReg;$("go").textContent=isReg?"Create account":"Sign in";$("sw").textContent=isReg?"Already have an account? Sign in":"Don't have an account? Create account";$("mode").textContent=isReg?"Create an account (lowercase letters, numbers, _ or .)":"Sign in to continue.";$("err").textContent=""};
