@@ -32,8 +32,9 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 .bar{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;text-align:left}
 #who{font-size:24px;font-weight:bold}
 #gear{width:auto;padding:8px 14px;font-size:22px;border-radius:14px}
-.panel{background:#fffd;border:1px solid #5b93c7;border-radius:14px;padding:10px;margin:8px 0;text-align:left}
-.panel button{display:block;width:100%;margin-top:6px}
+.bar{position:relative}
+.panel{position:absolute;right:0;top:78px;z-index:5;background:#fffd;border:1px solid #5b93c7;border-radius:14px;padding:8px;min-width:200px;box-shadow:0 6px 18px #17324f22;text-align:left}
+.panel button{display:block;width:100%;margin-top:6px;font-size:16px;padding:9px 12px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .card-btn{background:#fffa;border:1px solid #5b93c7;border-radius:14px;padding:8px 8px 12px;font:18px Georgia,serif;color:#17324f}
 .card-btn img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:#dfeeff}
@@ -68,19 +69,19 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 </div></div>
 
 <div id="app" class="wrap" hidden>
-<div class="bar"><b id="who"></b><button id="gear" aria-label="Settings">⚙</button></div>
+<div class="bar"><b id="who"></b><button id="gear" aria-label="Settings">⚙</button>
 <div id="menu" class="panel" hidden>
 <button id="own-btn" hidden>Manage accounts</button>
 <button id="out">Sign out</button>
-</div>
+</div></div>
 
 <section id="home" hidden>
 <h1>For Caca</h1>
 <p class="subtitle">From Vino. What would you like to see?</p>
 <div class="cards">
-<button class="card-btn" data-s="memories"><img src="img/memories.jpg" alt="">Our memories</button>
-<button class="card-btn" data-s="vino"><img src="img/vino.jpg" alt="">About Vino</button>
-<button class="card-btn" data-s="caca"><img src="img/caca.jpg" alt="">About Caca</button>
+<button class="card-btn" data-s="memories"><img src="img/memories.webp" alt="">Our memories</button>
+<button class="card-btn" data-s="vino"><img src="img/vino.webp" alt="">About Vino</button>
+<button class="card-btn" data-s="caca"><img src="img/caca.webp" alt="">About Caca</button>
 </div>
 <button class="letter" data-s="letter">💌 Letter history</button>
 </section>
