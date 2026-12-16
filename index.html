@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:20px;font:18px/1.6 Georgia,serif;color:#17324f;text-align:center;background:radial-gradient(circle at 10% 10%,#bfe3ff,transparent 45%),radial-gradient(circle at 90% 90%,#ffc9de,transparent 40%),linear-gradient(160deg,#eaf6ff,#bcdfff 55%,#f7fcff);background-attachment:fixed}
+body{margin:0;min-height:100vh;padding:20px;font:18px/1.6 Georgia,serif;color:#17324f;text-align:center;background:linear-gradient(rgba(234,246,255,.55),rgba(234,246,255,.72)),url("img/bg.jpg") center/cover fixed no-repeat}
 [hidden]{display:none!important}
 h1{font-family:Caveat,cursive;font-size:44px;margin:10px 0 6px}
 h2{font-size:26px;font-weight:bold;margin:18px 0 10px;text-align:left}
@@ -50,10 +50,13 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 .mainmenu{width:auto;padding:12px 26px;margin-top:18px;font-size:19px}
 .feed{text-align:left}
 .post{background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:14px;margin-bottom:14px}
-.post{background:#fffd!important}
-.post img{width:100%;border-radius:4px;margin:6px 0 10px;display:block;transform:rotate(-2deg);box-shadow:0 2px 6px #17324f33}
-.post:nth-child(even) img{transform:rotate(2deg)}
-.post{padding:12px 12px 16px}
+.post{background:#eef4f7;border-radius:4px;padding:12px 12px 18px;margin:24px 10px;box-shadow:0 6px 14px #17324f40;transform:rotate(-2.5deg);text-align:left}
+.post:nth-child(even){transform:rotate(2.5deg)}
+.post img{width:100%;margin:0 0 12px;display:block;border-radius:0}
+.ptext{font-family:Caveat,cursive;font-size:24px;line-height:1.3;color:#17324f;white-space:pre-wrap}
+.post textarea{font-family:Caveat,cursive;font-size:22px;margin-top:6px}
+.heart{position:fixed;pointer-events:none;font-size:24px;transform:translate(-50%,-50%);animation:floatUp 1s ease-out forwards;z-index:99}
+@keyframes floatUp{to{transform:translate(-50%,-160%);opacity:0}}
 .meta{font-size:13px;opacity:.7;margin-top:6px}
 .small{width:auto;padding:5px 10px;font-size:14px;margin-top:8px}
 .urow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:10px}
@@ -86,7 +89,6 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 <button class="card-btn" data-s="vino"><img src="img/vino.webp" alt="">About Vino</button>
 <button class="card-btn" data-s="caca"><img src="img/caca.webp" alt="">About Caca</button>
 </div>
-<button class="letter" data-s="letter">💌 Letter history</button>
 </section>
 
 <section id="pin" hidden>
@@ -104,7 +106,6 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 <option value="memories">Our memories</option>
 <option value="vino">About Vino</option>
 <option value="caca">About Caca</option>
-<option value="letter">Letter history</option>
 </select>
 <textarea id="tx" placeholder="Write something..."></textarea>
 <input id="ph" type="file" accept="image/*">
@@ -127,7 +128,7 @@ import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,addDoc,que
 
 const firebaseConfig={apiKey:"AIzaSyBiwHXxtERDwe90iG578lfyQDdPXlZ4BIw",authDomain:"vinocacaa.firebaseapp.com",projectId:"vinocacaa",appId:"1:720223767531:web:54d5c2cce1e372ba4667ae"};
 const PIN="19112026";
-const SECTIONS={memories:"Our memories",vino:"About Vino",caca:"About Caca",letter:"💌 Letter history"};
+const SECTIONS={memories:"Our memories",vino:"About Vino",caca:"About Caca"};
 const OWNER="vinzz_zz2",ADMIN2="caca",DOM="@caca.app";
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -170,6 +171,11 @@ async function boot(user){
  if(role==="owner")unsubs.push(onSnapshot(collection(db,"users"),renderUsers));
 }
 
+document.addEventListener("pointerdown",e=>{const col=["#ff7aa2","#ff5c8a","#ffa3c1"];
+ for(let i=0;i<3;i++){const h=document.createElement("span");h.className="heart";h.textContent="♥";
+  h.style.left=(e.clientX+(Math.random()*30-15))+"px";h.style.top=(e.clientY+(Math.random()*8-4))+"px";h.style.color=col[i];
+  document.body.append(h);setTimeout(()=>h.remove(),1100)}});
+
 // ---------- navigasi ----------
 $("gear").onclick=()=>$("menu").hidden=!$("menu").hidden;
 $("out").onclick=()=>signOut(auth);
@@ -207,38 +213,32 @@ function renderFeed(){
  list.forEach(p=>{
   const c=document.createElement("div");c.className="post";
   if(p.photo){const i=document.createElement("img");i.src=p.photo;c.append(i)}
-  if(p.text){const t=document.createElement("div");t.textContent=p.text;t.style.whiteSpace="pre-wrap";c.append(t)}
-  if(me&&(me.role==="owner"||(me.role==="admin"&&p.uid===me.uid))){
-   const b=document.createElement("button");b.className="small";b.textContent="Delete";
-   b.onclick=()=>confirm("Delete this post?")&&deleteDoc(doc(db,"posts",p.id));c.append(b)}
+  const t=document.createElement("div");t.className="ptext";t.textContent=p.text||"";c.append(t);
+  const canEdit=me&&(me.role==="owner"||(me.role==="admin"&&p.uid===me.uid));
+  if(canEdit){
+   const act=document.createElement("div");act.style.cssText="display:flex;gap:8px;margin-top:8px";
+   const ed=document.createElement("button");ed.className="small";ed.textContent="Edit";
+   const del=document.createElement("button");del.className="small";del.textContent="Delete";
+   del.onclick=()=>confirm("Delete this post?")&&deleteDoc(doc(db,"posts",p.id));
+   ed.onclick=()=>{
+    const ta=document.createElement("textarea");ta.value=p.text||"";
+    const sv=document.createElement("button");sv.className="small";sv.textContent="Save";
+    sv.onclick=async()=>{try{await updateDoc(doc(db,"posts",p.id),{text:ta.value.trim()})}catch(e){errText(e,"perr")}};
+    t.hidden=true;ed.hidden=true;c.insertBefore(ta,act);act.append(sv);
+   };
+   act.append(ed,del);c.append(act);
+  }
   f.append(c)});
 }
 async function shrink(file){
- const bm=await createImageBitmap(file),k=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement("canvas");
- c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
- return c.toDataURL("image/jpeg",.72)}
-$("post").onclick=async()=>{
- $("perr").textContent="";const t=$("tx").value.trim(),f=$("ph").files[0];
- if(!t&&!f)return $("perr").textContent="Write some text or pick a photo.";
- $("post").disabled=true;
- try{const data={text:t,s:$("sel").value,by:me.un,uid:me.uid,ts:serverTimestamp()};
-  if(f){data.photo=await shrink(f);if(data.photo.length>900000)throw{message:"Photo is too large."}}
-  await addDoc(collection(db,"posts"),data);$("tx").value="";$("ph").value=""}
- catch(e){errText(e,"perr")}
- $("post").disabled=false};
-
-// ---------- kelola akun (owner) ----------
-function renderUsers(snap){
- const l=$("ul");l.textContent="";
- snap.forEach(d=>{const u=d.data();if(u.username===OWNER)return;
-  const r=document.createElement("div");r.className="urow";
-  const n=document.createElement("span");n.textContent=u.username+" ("+(u.username===ADMIN2?"admin":u.role)+")";r.append(n);
-  const g=document.createElement("span");
-  if(u.username!==ADMIN2){const b=document.createElement("button");b.className="small";b.textContent=u.role==="admin"?"Make user":"Make admin";
-   b.onclick=()=>updateDoc(doc(db,"users",d.id),{role:u.role==="admin"?"user":"admin"});g.append(b)}
-  const x=document.createElement("button");x.className="small";x.textContent="Delete";x.style.marginLeft="6px";
-  x.onclick=()=>confirm("Delete account "+u.username+"?")&&deleteDoc(doc(db,"users",d.id));g.append(x);r.append(g);l.append(r)});
- if(!l.children.length)l.textContent="No other users yet.";
+ const url=URL.createObjectURL(file);
+ try{
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("This photo format can't be read. Try a JPG or PNG photo."));i.src=url});
+  const k=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.72);
+ }finally{URL.revokeObjectURL(url)}
 }
 </script>
 </body></html>
