@@ -44,6 +44,7 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 .post:nth-child(even){transform:rotate(2.5deg)}
 .post img{width:100%;margin:0 0 12px;display:block}
 .ptext{font-family:Caveat,cursive;font-size:24px;line-height:1.3;color:#17324f;white-space:pre-wrap}
+.emo{width:1.2em;height:1.2em;vertical-align:-.25em;display:inline-block}
 .feed{text-align:left}
 .acard{background:#ffffffd9;border:1px solid #9cc4e8;border-radius:18px;padding:18px;text-align:left;box-shadow:0 8px 20px #3a6ea51a}
 .alabel{font-weight:bold;letter-spacing:.5px;font-size:16px;margin:12px 0 6px;color:#4a6b8a}
@@ -222,6 +223,22 @@ const boxes=$("boxes");for(let i=0;i<8;i++){const d=document.createElement("div"
  $("keys").append(b)});
 function drawPin(){[...boxes.children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length))}
 
+// ---------- emoji gaya iOS (gambar Apple) ----------
+const EMO=/\p{Extended_Pictographic}(?:\uFE0F|\u20E3|\u200D\p{Extended_Pictographic}\uFE0F?|\p{Emoji_Modifier})*/gu;
+function emojiURL(e){const cps=[...e].map(c=>c.codePointAt(0).toString(16)).filter(h=>h!=="fe0f");
+ return "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/"+cps.join("-")+".png"}
+function fillText(el,text){
+ el.textContent="";let last=0;
+ for(const m of text.matchAll(EMO)){
+  if(m.index>last)el.append(text.slice(last,m.index));
+  const raw=m[0],img=document.createElement("img");
+  img.className="emo";img.alt=raw;img.src=emojiURL(raw);
+  img.onerror=()=>img.replaceWith(raw);
+  el.append(img);last=m.index+raw.length;
+ }
+ if(last<text.length)el.append(text.slice(last));
+}
+
 // ---------- album ----------
 function openContent(){
  $("ctitle").textContent=SECTIONS[target];
@@ -236,7 +253,7 @@ function renderFeed(){
  list.forEach(p=>{
   const c=document.createElement("div");c.className="post";
   if(p.photo){const i=document.createElement("img");i.src=p.photo;c.append(i)}
-  if(p.text){const t=document.createElement("div");t.className="ptext";t.textContent=p.text;c.append(t)}
+  if(p.text){const t=document.createElement("div");t.className="ptext";fillText(t,p.text);c.append(t)}
   f.append(c)});
 }
 
@@ -280,7 +297,7 @@ function renderAdmin(){
   if(p.photo){const im=document.createElement("img");im.src=p.photo;row.append(im)}
   const info=document.createElement("div");info.style.flex="1";
   const lab=document.createElement("div");lab.style.cssText="font-size:14px;opacity:.7";lab.textContent=SECTIONS[p.s||"memories"]+" · "+p.by;
-  const tx=document.createElement("div");tx.textContent=p.text?(p.text.length>60?p.text.slice(0,60)+"…":p.text):"(photo only)";
+  const tx=document.createElement("div");fillText(tx,p.text?(p.text.length>60?p.text.slice(0,60)+"…":p.text):"(photo only)");
   info.append(lab,tx);
   const btns=document.createElement("div");btns.style.cssText="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end";
   const ed=document.createElement("button");ed.className="small";ed.textContent="Edit";
