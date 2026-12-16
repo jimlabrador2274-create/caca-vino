@@ -28,7 +28,8 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 .small{width:auto;padding:6px 12px;font-size:14px}
 .err{color:#b3264a;min-height:1.6em;margin-top:8px}
 .bar{position:relative;display:flex;justify-content:flex-end;align-items:center;margin:14px 0 6px}
-#gear{width:auto;padding:8px 14px;font-size:22px;border-radius:14px}
+#gear{width:52px;height:52px;padding:0;font-size:24px;border:none;border-radius:50%;color:#fff;background:linear-gradient(135deg,#ff9fc0,#ff5c8a);box-shadow:0 6px 16px #ff5c8a66;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
 .panel{position:absolute;right:0;top:64px;z-index:5;background:#fffd;border:1px solid #5b93c7;border-radius:14px;padding:8px;min-width:200px;box-shadow:0 6px 18px #17324f22;text-align:left}
 .panel button{display:block;width:100%;margin-top:6px;font-size:16px;padding:9px 12px}
 .ptitle{font-family:Caveat,cursive;font-weight:700;font-size:50px;line-height:1.1;text-align:center;margin:10px 0 4px}
@@ -80,7 +81,7 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 </div></div>
 
 <div id="app" class="wrap" hidden>
-<div class="bar"><button id="gear" aria-label="Settings">⚙</button>
+<div class="bar"><button id="gear" aria-label="Settings">♥</button>
 <div id="menu" class="panel" hidden>
 <button id="admin-btn" hidden>Admin</button>
 <button id="own-btn" hidden>Manage accounts</button>
@@ -89,7 +90,6 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 
 <section id="home" hidden>
 <h1 style="font-family:Caveat,cursive;font-size:44px;margin:10px 0 6px">For Caca</h1>
-<p class="subtitle">From Vino. What would you like to see?</p>
 <div class="cards">
 <button class="card-btn" data-s="memories"><img src="img/memories.webp" alt="">Our memories</button>
 <button class="card-btn" data-s="vino"><img src="img/vino.webp" alt="">About Vino</button>
