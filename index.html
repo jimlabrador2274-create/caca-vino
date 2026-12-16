@@ -50,7 +50,10 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 .mainmenu{width:auto;padding:12px 26px;margin-top:18px;font-size:19px}
 .feed{text-align:left}
 .post{background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:14px;margin-bottom:14px}
-.post img{width:100%;border-radius:10px;margin-bottom:8px;display:block}
+.post{background:#fffd!important}
+.post img{width:100%;border-radius:4px;margin:6px 0 10px;display:block;transform:rotate(-2deg);box-shadow:0 2px 6px #17324f33}
+.post:nth-child(even) img{transform:rotate(2deg)}
+.post{padding:12px 12px 16px}
 .meta{font-size:13px;opacity:.7;margin-top:6px}
 .small{width:auto;padding:5px 10px;font-size:14px;margin-top:8px}
 .urow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:10px}
@@ -69,7 +72,7 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 </div></div>
 
 <div id="app" class="wrap" hidden>
-<div class="bar"><b id="who"></b><button id="gear" aria-label="Settings">⚙</button>
+<div class="bar"><span></span><button id="gear" aria-label="Settings">⚙</button>
 <div id="menu" class="panel" hidden>
 <button id="own-btn" hidden>Manage accounts</button>
 <button id="out">Sign out</button>
@@ -92,11 +95,9 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 <div class="pinbar" id="boxes"></div>
 <div class="keys" id="keys"></div>
 <div class="pinerr" id="pinerr"></div>
-<button class="mainmenu go-home">Main menu</button>
 </section>
 
 <section id="content" hidden>
-<button class="small go-home" style="margin-bottom:6px">← Main menu</button>
 <h2 id="ctitle"></h2>
 <div id="compose" hidden>
 <select id="sel">
@@ -114,7 +115,6 @@ a{color:#17324f;cursor:pointer;text-decoration:underline}
 </section>
 
 <section id="own" hidden>
-<button class="small go-home" style="margin-bottom:6px">← Main menu</button>
 <h2>Manage accounts</h2>
 <div id="ul"></div>
 </section>
@@ -152,7 +152,9 @@ $("go").onclick=async()=>{
 onAuthStateChanged(auth,u=>{if(reg)return;u?boot(u):logoutUI()});
 
 function logoutUI(){unsubs.forEach(f=>f());unsubs=[];me=null;posts=[];$("auth").hidden=false;$("app").hidden=true;$("pw").value=""}
-function view(id){["home","pin","content","own"].forEach(v=>$(v).hidden=v!==id);$("menu").hidden=true}
+function view(id,push=true){["home","pin","content","own"].forEach(v=>$(v).hidden=v!==id);$("menu").hidden=true;if(push)history.pushState({v:id},"")}
+window.addEventListener("popstate",e=>view((e.state&&e.state.v)||"home",false));
+history.replaceState({v:"home"},"");
 
 async function boot(user){
  const s=await getDoc(doc(db,"users",user.uid)).catch(()=>null);
@@ -160,11 +162,10 @@ async function boot(user){
  const un=s.data().username;
  const role=un===OWNER?"owner":(un===ADMIN2||s.data().role==="admin")?"admin":"user";
  me={uid:user.uid,un,role};
- $("who").textContent=un+" · "+role;
- $("own-btn").hidden=role!=="owner";
+  $("own-btn").hidden=role!=="owner";
  $("compose").hidden=role==="user";
  $("auth").hidden=true;$("app").hidden=false;$("err").textContent="";
- view("home");
+ view("home",false);
  unsubs.push(onSnapshot(query(collection(db,"posts"),orderBy("ts","desc")),snap=>{posts=[];snap.forEach(d=>posts.push({id:d.id,...d.data()}));renderFeed()},e=>console.error(e)));
  if(role==="owner")unsubs.push(onSnapshot(collection(db,"users"),renderUsers));
 }
@@ -173,7 +174,6 @@ async function boot(user){
 $("gear").onclick=()=>$("menu").hidden=!$("menu").hidden;
 $("out").onclick=()=>signOut(auth);
 $("own-btn").onclick=()=>view("own");
-document.querySelectorAll(".go-home").forEach(b=>b.onclick=()=>view("home"));
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{target=b.dataset.s;pinBuf="";drawPin();$("pinerr").textContent="";view("pin")});
 
 // ---------- PIN ----------
@@ -208,7 +208,6 @@ function renderFeed(){
   const c=document.createElement("div");c.className="post";
   if(p.photo){const i=document.createElement("img");i.src=p.photo;c.append(i)}
   if(p.text){const t=document.createElement("div");t.textContent=p.text;t.style.whiteSpace="pre-wrap";c.append(t)}
-  const m=document.createElement("div");m.className="meta";m.textContent=p.by+(p.ts?" · "+p.ts.toDate().toLocaleString("en-GB"):"");c.append(m);
   if(me&&(me.role==="owner"||(me.role==="admin"&&p.uid===me.uid))){
    const b=document.createElement("button");b.className="small";b.textContent="Delete";
    b.onclick=()=>confirm("Delete this post?")&&deleteDoc(doc(db,"posts",p.id));c.append(b)}
