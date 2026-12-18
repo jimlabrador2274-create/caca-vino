@@ -155,41 +155,43 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
   box-shadow: 0 6px 14px #17324f40; transform: rotate(-2.5deg); text-align: left;
 }
 .post:nth-child(even) { transform: rotate(2.5deg); }
-.post.reveal { opacity: 0; filter: blur(8px); transition: opacity .5s ease-out, filter .5s ease-out; }
+.post.reveal { opacity: 0; filter: blur(4px); transition: opacity .45s ease-out, filter .45s ease-out; }
 .post.reveal.show { opacity: 1; filter: blur(0); }
 @media (prefers-reduced-motion: reduce) { .post.reveal { opacity: 1; filter: none; transition: none; } }
 
-/* ---------- animasi pindah halaman (gaya CapCut: zoom + blur + flare) ---------- */
-.enter, .leave { will-change: transform, filter, opacity; }
+/* ---------- animasi pindah halaman (gaya CapCut: zoom + flare, ringan di HP) ---------- */
+/* hanya transform + opacity, supaya berjalan di GPU dan tidak patah-patah */
 .leave { position: absolute; left: 0; right: 0; pointer-events: none; }
+.enter, .leave { will-change: transform, opacity; backface-visibility: hidden; }
+/* efek kaca dimatikan sementara saat transisi (berat untuk dianimasikan) */
+.enter .card-btn, .leave .card-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-/* maju: halaman lama zoom-in + blur, halaman baru muncul dari kecil lalu tajam */
-.leave.fwd { animation: zoomOutFwd .24s cubic-bezier(.5, 0, 1, .6) both; }
-.enter.fwd { animation: zoomInFwd .46s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes zoomOutFwd { to { opacity: 0; transform: scale(1.45); filter: blur(14px); } }
+/* maju */
+.leave.fwd { animation: zoomOutFwd .22s cubic-bezier(.4, 0, 1, 1) both; }
+.enter.fwd { animation: zoomInFwd .4s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes zoomOutFwd { to { opacity: 0; transform: scale(1.18) translateZ(0); } }
 @keyframes zoomInFwd {
-  from { opacity: 0; transform: scale(.7); filter: blur(18px); }
-  55%  { opacity: 1; filter: blur(3px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: scale(.86) translateZ(0); }
+  to   { opacity: 1; transform: none; }
 }
 
-/* mundur: arah zoom dibalik */
-.leave.back { animation: zoomOutBack .24s cubic-bezier(.5, 0, 1, .6) both; }
-.enter.back { animation: zoomInBack .46s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes zoomOutBack { to { opacity: 0; transform: scale(.7); filter: blur(14px); } }
+/* mundur */
+.leave.back { animation: zoomOutBack .22s cubic-bezier(.4, 0, 1, 1) both; }
+.enter.back { animation: zoomInBack .4s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes zoomOutBack { to { opacity: 0; transform: scale(.86) translateZ(0); } }
 @keyframes zoomInBack {
-  from { opacity: 0; transform: scale(1.4); filter: blur(18px); }
-  55%  { opacity: 1; filter: blur(3px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: scale(1.14) translateZ(0); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* kilatan cahaya sekilas (flare) */
 #flash {
   position: fixed; inset: 0; z-index: 98; pointer-events: none; opacity: 0;
   background: radial-gradient(circle at 50% 45%, #ffffff 0%, #ffe0ee 45%, transparent 75%);
+  will-change: opacity;
 }
-#flash.go { animation: flare .5s ease-out; }
-@keyframes flare { 0% { opacity: 0; } 30% { opacity: .85; } 100% { opacity: 0; } }
+#flash.go { animation: flare .42s ease-out; }
+@keyframes flare { 0% { opacity: 0; } 30% { opacity: .7; } 100% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .enter, .leave, #flash.go { animation: none !important; }
