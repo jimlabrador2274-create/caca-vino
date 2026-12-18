@@ -159,12 +159,41 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
 .post.reveal.show { opacity: 1; filter: blur(0); }
 @media (prefers-reduced-motion: reduce) { .post.reveal { opacity: 1; filter: none; transition: none; } }
 
-/* ---------- animasi pindah halaman ---------- */
-.enter { animation: pageIn .26s cubic-bezier(.2,.8,.2,1) both; }
-.leave { position: absolute; left: 0; right: 0; pointer-events: none; animation: pageOut .14s cubic-bezier(.4,0,1,1) both; }
-@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes pageOut { to { opacity: 0; transform: translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { .enter, .leave { animation: none; } }
+/* ---------- animasi pindah halaman (gaya CapCut: zoom + blur + flare) ---------- */
+.enter, .leave { will-change: transform, filter, opacity; }
+.leave { position: absolute; left: 0; right: 0; pointer-events: none; }
+
+/* maju: halaman lama zoom-in + blur, halaman baru muncul dari kecil lalu tajam */
+.leave.fwd { animation: zoomOutFwd .24s cubic-bezier(.5, 0, 1, .6) both; }
+.enter.fwd { animation: zoomInFwd .46s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes zoomOutFwd { to { opacity: 0; transform: scale(1.45); filter: blur(14px); } }
+@keyframes zoomInFwd {
+  from { opacity: 0; transform: scale(.7); filter: blur(18px); }
+  55%  { opacity: 1; filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* mundur: arah zoom dibalik */
+.leave.back { animation: zoomOutBack .24s cubic-bezier(.5, 0, 1, .6) both; }
+.enter.back { animation: zoomInBack .46s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes zoomOutBack { to { opacity: 0; transform: scale(.7); filter: blur(14px); } }
+@keyframes zoomInBack {
+  from { opacity: 0; transform: scale(1.4); filter: blur(18px); }
+  55%  { opacity: 1; filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* kilatan cahaya sekilas (flare) */
+#flash {
+  position: fixed; inset: 0; z-index: 98; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #ffe0ee 45%, transparent 75%);
+}
+#flash.go { animation: flare .5s ease-out; }
+@keyframes flare { 0% { opacity: 0; } 30% { opacity: .85; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .leave, #flash.go { animation: none !important; }
+}
 .post img { width: 100%; margin: 0 0 12px; display: block; }
 .ptext { font-family: Caveat, cursive; font-size: 24px; line-height: 1.3; color: #17324f; white-space: pre-wrap; }
 .post img.emo, .emo { width: 1.2em; height: 1.2em; margin: 0 .05em; vertical-align: -.25em; display: inline-block; box-shadow: none; border-radius: 0; }
@@ -192,6 +221,7 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
 </head>
 <body>
 <div id="deco"></div>
+<div id="flash"></div>
 
 <!-- ===== Login ===== -->
 <div id="auth" class="wrap">
@@ -372,22 +402,24 @@ function logoutUI() {
 // ---------- navigasi ----------
 function view(id, push = true) {
   const names = ["home", "pin", "content", "admin", "own"];
+  const dir = push ? "fwd" : "back";
   const next = $(id);
   const cur = names.map($).find(e => !e.hidden && e !== next);
   if (push) history.pushState({v: id}, "");
   $("menu").hidden = true;
   names.forEach(n => { const e = $(n); if (e !== next && e !== cur) e.hidden = true; });
   if (cur) {
-    cur.classList.remove("enter");
-    cur.classList.add("leave");
-    setTimeout(() => { cur.hidden = true; cur.classList.remove("leave"); }, 140);
+    cur.classList.remove("enter", "fwd", "back");
+    cur.classList.add("leave", dir);
+    setTimeout(() => { cur.hidden = true; cur.classList.remove("leave", "fwd", "back"); }, 240);
+    const f = $("flash");
+    f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
   }
   next.hidden = false;
-  next.classList.remove("leave");
-  next.classList.remove("enter");
+  next.classList.remove("leave", "fwd", "back", "enter");
   void next.offsetWidth;
-  next.classList.add("enter");
-  setTimeout(() => next.classList.remove("enter"), 280);
+  next.classList.add("enter", dir);
+  setTimeout(() => next.classList.remove("enter", "fwd", "back"), 480);
 }
 window.addEventListener("popstate", e => view((e.state && e.state.v) || "home", false));
 history.replaceState({v: "home"}, "");
