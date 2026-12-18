@@ -1,139 +1,239 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>For Caca</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#cfe9ff"><link rel="apple-touch-icon" href="icon-180.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#cfe9ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-button,a,.card-btn{-webkit-user-select:none;user-select:none}
-body{margin:0;min-height:100vh;padding:20px;font:18px/1.6 Georgia,serif;color:#17324f;text-align:center;background:linear-gradient(160deg,#cfe9ff 0%,#ffffff 50%,#ffd3e6 100%);background-attachment:fixed}
-[hidden]{display:none!important}
-#deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#deco span{position:absolute;color:#ff8fb8;opacity:.35;animation:drift 9s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateY(0) rotate(0)}to{transform:translateY(-22px) rotate(12deg)}}
-.card-btn:active{transform:scale(.96);transition:transform .15s}
-.ptitle{text-shadow:0 0 14px #ffffffcc,0 2px 6px #ff9fc055}
-.wrap{position:relative;z-index:1;width:100%;max-width:520px;margin:0 auto}
-input,textarea,select,button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #5b93c7;background:#fff;color:#17324f}
-input,textarea,select{width:100%;margin-bottom:10px}
-textarea{min-height:90px;resize:vertical}
-button{cursor:pointer;background:#fffc}
-button:disabled{opacity:.6}
-a{color:#17324f;cursor:pointer;text-decoration:underline}
-:focus-visible{outline:3px solid #f2c14e}
-.small{width:auto;padding:6px 12px;font-size:14px}
-.err{color:#b3264a;min-height:1.6em;margin-top:8px}
-.bar{position:relative;display:flex;justify-content:flex-end;align-items:center;margin:14px 0 6px}
-#gear{width:52px;height:52px;padding:0;font-size:24px;border:none;border-radius:50%;color:#fff;background:linear-gradient(135deg,#ff9fc0,#ff5c8a);box-shadow:0 6px 16px #ff5c8a66;animation:beat 1.6s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
-.panel{position:absolute;right:0;top:64px;z-index:5;background:#fffd;border:1px solid #5b93c7;border-radius:14px;padding:8px;min-width:200px;box-shadow:0 6px 18px #17324f22;text-align:left}
-.panel button{display:block;width:100%;margin-top:6px;font-size:16px;padding:9px 12px}
-.ptitle{font-family:Caveat,cursive;font-weight:700;font-size:50px;line-height:1.1;text-align:center;margin:10px 0 4px}
-.psub{text-align:center;font-size:19px;margin:0 0 18px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.card-btn{background:#fffa;border:1px solid #5b93c7;border-radius:14px;padding:8px 8px 12px;font:18px Georgia,serif;color:#17324f}
-.card-btn img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:#dfeeff}
-.subtitle{margin-top:10px}
-.pinbar{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:26px 0 22px}
-.pinbox{height:52px;border:2px solid #5b93c7;border-radius:10px;background:#fff}
-.pinbox.on{background:#17324f}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.keys button{height:72px;font:700 34px Caveat,cursive;padding:0}
-.keys button.blank{visibility:hidden}
-.pinerr{color:#b3264a;min-height:1.6em;margin:8px 0}
-.post{background:#eef4f7;border-radius:4px;padding:12px 12px 18px;margin:24px 10px;box-shadow:0 6px 14px #17324f40;transform:rotate(-2.5deg);text-align:left}
-.post:nth-child(even){transform:rotate(2.5deg)}
-.post img{width:100%;margin:0 0 12px;display:block}
-.ptext{font-family:Caveat,cursive;font-size:24px;line-height:1.3;color:#17324f;white-space:pre-wrap}
-.post img.emo,.emo{width:1.2em;height:1.2em;margin:0 .05em;vertical-align:-.25em;display:inline-block;box-shadow:none}
-.feed{text-align:left}
-.acard{background:#ffffffd9;border:1px solid #9cc4e8;border-radius:18px;padding:18px;text-align:left;box-shadow:0 8px 20px #3a6ea51a}
-.alabel{font-weight:bold;letter-spacing:.5px;font-size:16px;margin:12px 0 6px;color:#4a6b8a}
-.savebtn{width:100%;padding:14px;border:none;border-radius:14px;color:#fff;font-weight:bold;font-size:18px;background:linear-gradient(90deg,#3d7fd1,#c83f7a);margin-top:14px}
-.aitem{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #d6e6f3;padding:12px 0;text-align:left}
-.aitem img{width:56px;height:56px;object-fit:cover;border-radius:8px}
-.urow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;background:#fffa;border:1px solid #9cc4e8;border-radius:14px;padding:10px}
-.heart{position:fixed;pointer-events:none;font-size:24px;transform:translate(-50%,-50%);animation:floatUp 1s ease-out forwards;z-index:99}
-@keyframes floatUp{0%{transform:translate(-50%,-50%) scale(.6)}60%{transform:translate(-50%,-150%) scale(1.1)}100%{transform:translate(-50%,-220%) scale(.8);opacity:0}}
-#auth{display:grid;place-items:center;min-height:90vh}
-.login{width:100%;max-width:340px}
-.login h1{font-family:Georgia,serif;font-weight:bold;font-size:34px;margin:0 0 10px}
-.login p{font-size:26px;margin:0 0 22px}
-.login input{margin-bottom:12px;padding:14px 16px}
-.login button{width:100%;padding:14px;font-size:20px;margin-top:4px}
-.sh{display:flex;gap:8px;justify-content:center;align-items:center;font-size:15px;margin:0 0 12px;cursor:pointer}.sh input{width:auto;margin:0}
-</style></head><body>
+/* ---------- dasar ---------- */
+:root { color-scheme: light; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button, a, .card-btn { -webkit-user-select: none; user-select: none; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  font: 18px/1.6 Georgia, serif;
+  color: #17324f;
+  text-align: center;
+  background: linear-gradient(160deg, #cfe9ff 0%, #ffffff 50%, #ffd3e6 100%);
+  background-attachment: fixed;
+}
+
+.wrap { position: relative; z-index: 1; width: 100%; max-width: 520px; margin: 0 auto; }
+
+/* ---------- hati latar & animasi ---------- */
+#deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+#deco span {
+  position: absolute; color: #ff8fb8; opacity: .35;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translateY(0) rotate(0); }
+  to   { transform: translateY(-22px) rotate(12deg); }
+}
+.heart {
+  position: fixed; pointer-events: none; z-index: 99;
+  font-size: 24px; transform: translate(-50%, -50%);
+  animation: floatUp 1s ease-out forwards;
+}
+@keyframes floatUp {
+  0%   { transform: translate(-50%, -50%) scale(.6); }
+  60%  { transform: translate(-50%, -150%) scale(1.1); }
+  100% { transform: translate(-50%, -220%) scale(.8); opacity: 0; }
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.12); }
+  30%      { transform: scale(1); }
+  45%      { transform: scale(1.08); }
+  60%      { transform: scale(1); }
+}
+
+/* ---------- form & tombol ---------- */
+input, textarea, select, button {
+  font: inherit; padding: 11px 14px; border-radius: 10px;
+  border: 1px solid #5b93c7; background: #fff; color: #17324f;
+}
+input, textarea, select { width: 100%; margin-bottom: 10px; }
+textarea { min-height: 90px; resize: vertical; }
+button { cursor: pointer; background: #fffc; }
+button:disabled { opacity: .6; }
+a { color: #17324f; cursor: pointer; text-decoration: underline; }
+:focus-visible { outline: 3px solid #f2c14e; }
+.small { width: auto; padding: 6px 12px; font-size: 14px; }
+.err { color: #b3264a; min-height: 1.6em; margin-top: 8px; }
+
+/* ---------- login ---------- */
+#auth { display: grid; place-items: center; min-height: 90vh; }
+.login { width: 100%; max-width: 340px; }
+.login p { font-size: 26px; margin: 0 0 22px; }
+.login input { margin-bottom: 12px; padding: 14px 16px; }
+.login button { width: 100%; padding: 14px; font-size: 20px; margin-top: 4px; }
+.sh { display: flex; gap: 8px; justify-content: center; align-items: center;
+      font-size: 15px; margin: 0 0 12px; cursor: pointer; }
+.sh input { width: auto; margin: 0; }
+
+/* ---------- header & menu ---------- */
+.bar { position: relative; display: flex; justify-content: flex-end; align-items: center; margin: 14px 0 6px; }
+#gear {
+  width: 52px; height: 52px; padding: 0; font-size: 24px; border: none; border-radius: 50%;
+  color: #fff; background: linear-gradient(135deg, #ff9fc0, #ff5c8a);
+  box-shadow: 0 6px 16px #ff5c8a66; animation: beat 1.6s ease-in-out infinite;
+}
+.panel {
+  position: absolute; right: 0; top: 64px; z-index: 5;
+  background: #fffd; border: 1px solid #5b93c7; border-radius: 14px; padding: 8px;
+  min-width: 200px; box-shadow: 0 6px 18px #17324f22; text-align: left;
+}
+.panel button { display: block; width: 100%; margin-top: 6px; font-size: 16px; padding: 9px 12px; }
+
+/* ---------- judul ---------- */
+.brand { font-family: Caveat, cursive; font-size: 44px; margin: 10px 0 6px; }
+.ptitle {
+  font-family: Caveat, cursive; font-weight: 700; font-size: 50px; line-height: 1.1;
+  text-align: center; margin: 10px 0 4px; text-shadow: 0 0 14px #ffffffcc, 0 2px 6px #ff9fc055;
+}
+.psub { text-align: center; font-size: 19px; margin: 0 0 18px; }
+
+/* ---------- beranda & kartu ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.card-btn {
+  background: #fffa; border: 1px solid #5b93c7; border-radius: 14px;
+  padding: 8px 8px 12px; font: 18px Georgia, serif; color: #17324f;
+}
+.card-btn:active { transform: scale(.96); transition: transform .15s; }
+.card-btn img {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px;
+  display: block; margin-bottom: 8px; background: #dfeeff;
+}
+
+/* ---------- PIN ---------- */
+.pinbar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 26px 0 22px; }
+.pinbox { height: 52px; border: 2px solid #5b93c7; border-radius: 10px; background: #fff; }
+.pinbox.on { background: #17324f; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.keys button { height: 72px; font: 700 34px Caveat, cursive; padding: 0; }
+.keys button.blank { visibility: hidden; }
+.pinerr { color: #b3264a; min-height: 1.6em; margin: 8px 0; }
+
+/* ---------- posting polaroid ---------- */
+.feed { text-align: left; }
+.post {
+  background: #eef4f7; border-radius: 4px; padding: 12px 12px 18px; margin: 24px 10px;
+  box-shadow: 0 6px 14px #17324f40; transform: rotate(-2.5deg); text-align: left;
+}
+.post:nth-child(even) { transform: rotate(2.5deg); }
+.post img { width: 100%; margin: 0 0 12px; display: block; }
+.ptext { font-family: Caveat, cursive; font-size: 24px; line-height: 1.3; color: #17324f; white-space: pre-wrap; }
+.emo { width: 1.2em; height: 1.2em; margin: 0 .05em; vertical-align: -.25em; display: inline-block; box-shadow: none; }
+
+/* ---------- admin ---------- */
+.acard {
+  background: #ffffffd9; border: 1px solid #9cc4e8; border-radius: 18px; padding: 18px;
+  text-align: left; box-shadow: 0 8px 20px #3a6ea51a;
+}
+.alabel { font-weight: bold; letter-spacing: .5px; font-size: 16px; margin: 12px 0 6px; color: #4a6b8a; }
+.savebtn {
+  width: 100%; padding: 14px; border: none; border-radius: 14px; color: #fff; font-weight: bold;
+  font-size: 18px; margin-top: 14px; background: linear-gradient(90deg, #3d7fd1, #c83f7a);
+}
+.aitem {
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  border-top: 1px solid #d6e6f3; padding: 12px 0; text-align: left;
+}
+.aitem img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.urow {
+  display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  margin-bottom: 8px; background: #fffa; border: 1px solid #9cc4e8; border-radius: 14px; padding: 10px;
+}
+</style>
+</head>
+<body>
 <div id="deco"></div>
 
-<div id="auth" class="wrap"><div class="login">
-<p id="mode">Sign in to continue.</p>
-<input id="un" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Username" aria-label="Username">
-<input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Password">
-<label class="sh"><input id="sh" type="checkbox"> Show password</label>
-<button id="go">Sign in</button>
-<div class="err" id="err" role="alert"></div>
-<p><a id="sw">Don't have an account? Create account</a></p>
-</div></div>
+<!-- ===== Login ===== -->
+<div id="auth" class="wrap">
+  <div class="login">
+    <p id="mode">Sign in to continue.</p>
+    <input id="un" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Username" aria-label="Username">
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Password">
+    <label class="sh"><input id="sh" type="checkbox"> Show password</label>
+    <button id="go">Sign in</button>
+    <div class="err" id="err" role="alert"></div>
+    <p><a id="sw">Don't have an account? Create account</a></p>
+  </div>
+</div>
 
+<!-- ===== Aplikasi (setelah login) ===== -->
 <div id="app" class="wrap" hidden>
-<div class="bar"><button id="gear" aria-label="Settings">♥</button>
-<div id="menu" class="panel" hidden>
-<button id="admin-btn" hidden>Admin</button>
-<button id="own-btn" hidden>Manage accounts</button>
-<button id="out">Sign out</button>
-</div></div>
+  <div class="bar">
+    <button id="gear" aria-label="Settings">♥</button>
+    <div id="menu" class="panel" hidden>
+      <button id="admin-btn" hidden>Admin</button>
+      <button id="own-btn" hidden>Manage accounts</button>
+      <button id="out">Sign out</button>
+    </div>
+  </div>
 
-<section id="home" hidden>
-<h1 style="font-family:Caveat,cursive;font-size:44px;margin:10px 0 6px">For Caca</h1>
-<div class="cards">
-<button class="card-btn" data-s="memories"><img src="img/memories.webp" alt="">Our memories</button>
-<button class="card-btn" data-s="vino"><img src="img/vino.webp" alt="">About Vino</button>
-<button class="card-btn" data-s="caca"><img src="img/caca.webp" alt="">About Caca</button>
-</div>
-</section>
+  <section id="home" hidden>
+    <h1 class="brand">For Caca</h1>
+    <div class="cards">
+      <button class="card-btn" data-s="memories"><img src="img/memories.webp" alt="">Our memories</button>
+      <button class="card-btn" data-s="vino"><img src="img/vino.webp" alt="">About Vino</button>
+      <button class="card-btn" data-s="caca"><img src="img/caca.webp" alt="">About Caca</button>
+    </div>
+  </section>
 
-<section id="pin" hidden>
-<h1 style="font-family:Caveat,cursive;font-size:44px;margin:10px 0 6px">For Caca</h1>
-<p>From Vino. Enter our anniversary date</p>
-<div class="pinbar" id="boxes"></div>
-<div class="keys" id="keys"></div>
-<div class="pinerr" id="pinerr"></div>
-</section>
+  <section id="pin" hidden>
+    <h1 class="brand">For Caca</h1>
+    <p>From Vino. Enter our anniversary date</p>
+    <div class="pinbar" id="boxes"></div>
+    <div class="keys" id="keys"></div>
+    <div class="pinerr" id="pinerr"></div>
+  </section>
 
-<section id="content" hidden>
-<h2 id="ctitle" class="ptitle"></h2>
-<p id="csub" class="psub" hidden></p>
-<div class="feed" id="feed"></div>
-</section>
+  <section id="content" hidden>
+    <h2 id="ctitle" class="ptitle"></h2>
+    <p id="csub" class="psub" hidden></p>
+    <div class="feed" id="feed"></div>
+  </section>
 
-<section id="admin" hidden>
-<h2 class="ptitle">Admin</h2>
-<div class="acard">
-<div class="alabel">Show on page</div>
-<select id="sel">
-<option value="memories">Our memories (photo + caption)</option>
-<option value="vino">About Vino</option>
-<option value="caca">About Caca</option>
-</select>
-<div class="alabel">Text</div>
-<textarea id="tx" placeholder="Write something..."></textarea>
-<div class="alabel">Photos (one or more)</div>
-<input id="ph" type="file" accept="image/*" multiple>
-<button id="post" class="savebtn">Save to site</button>
-<div class="err" id="perr"></div>
-</div>
-<div class="alabel" style="margin-top:22px;text-align:left">Added content</div>
-<div class="acard" style="padding:6px 18px"><div id="alist"></div></div>
-</section>
+  <section id="admin" hidden>
+    <h2 class="ptitle">Admin</h2>
+    <div class="acard">
+      <div class="alabel">Show on page</div>
+      <select id="sel">
+        <option value="memories">Our memories (photo + caption)</option>
+        <option value="vino">About Vino</option>
+        <option value="caca">About Caca</option>
+      </select>
+      <div class="alabel">Text</div>
+      <textarea id="tx" placeholder="Write something..."></textarea>
+      <div class="alabel">Photos (one or more)</div>
+      <input id="ph" type="file" accept="image/*" multiple>
+      <button id="post" class="savebtn">Save to site</button>
+      <div class="err" id="perr"></div>
+    </div>
+    <div class="alabel" style="margin-top:22px;text-align:left">Added content</div>
+    <div class="acard" style="padding:6px 18px"><div id="alist"></div></div>
+  </section>
 
-<section id="own" hidden>
-<h2 class="ptitle">Manage accounts</h2>
-<div id="ul"></div>
-</section>
+  <section id="own" hidden>
+    <h2 class="ptitle">Manage accounts</h2>
+    <div id="ul"></div>
+  </section>
 </div>
 
 <script type="module">
@@ -141,195 +241,337 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig={apiKey:"AIzaSyBiwHXxtERDwe90iG578lfyQDdPXlZ4BIw",authDomain:"vinocacaa.firebaseapp.com",projectId:"vinocacaa",appId:"1:720223767531:web:54d5c2cce1e372ba4667ae"};
-const PIN="19112026";
-const SECTIONS={memories:"Our memories",vino:"About Vino",caca:"About Caca"};
-const OWNER="vinzz_zz2",ADMIN2="caca",DOM="@caca.app";
+// ---------- konfigurasi ----------
+const firebaseConfig = {
+  apiKey: "AIzaSyBiwHXxtERDwe90iG578lfyQDdPXlZ4BIw",
+  authDomain: "vinocacaa.firebaseapp.com",
+  projectId: "vinocacaa",
+  appId: "1:720223767531:web:54d5c2cce1e372ba4667ae"
+};
+const PIN = "19112026";
+const SECTIONS = {memories: "Our memories", vino: "About Vino", caca: "About Caca"};
+const OWNER = "vinzz_zz2", ADMIN2 = "caca", DOM = "@caca.app";
 
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=i=>document.getElementById(i);
-let reg=false,isReg=false,unsubs=[],me=null,posts=[],target="memories",pinBuf="";
-const MSG={"auth/email-already-in-use":"Username is already taken.","auth/invalid-credential":"Wrong username or password.","auth/weak-password":"Password must be at least 6 characters.","auth/too-many-requests":"Too many attempts, try again later.","permission-denied":"Not allowed."};
-const errText=(e,t="err")=>$(t).textContent=MSG[e.code]||e.message||"Something went wrong.";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
 
-// ---------- latar hati ----------
-const deco=$("deco");
-for(let i=0;i<18;i++){const h=document.createElement("span");h.textContent=i%2?"♥":"♡";
- h.style.left=Math.random()*100+"%";h.style.top=Math.random()*100+"%";
- h.style.fontSize=(14+Math.random()*22)+"px";h.style.transform="rotate("+(Math.random()*40-20)+"deg)";deco.append(h)}
-document.addEventListener("pointerdown",e=>{const col=["#ff7aa2","#ff5c8a","#ffa3c1","#ff3d7f","#ffc2d9"];const sym=["♥","♥","♡","💕"];
- for(let i=0;i<5;i++){const h=document.createElement("span");h.className="heart";h.textContent=sym[i%sym.length];
-  h.style.left=(e.clientX+(Math.random()*60-30))+"px";h.style.top=(e.clientY+(Math.random()*20-10))+"px";h.style.color=col[i];
-  h.style.fontSize=(18+Math.random()*12)+"px";h.style.animationDelay=(Math.random()*0.15)+"s";
-  document.body.append(h);setTimeout(()=>h.remove(),1300)}});
+let reg = false, isReg = false, unsubs = [], me = null, posts = [], target = "memories", pinBuf = "";
+
+const MSG = {
+  "auth/email-already-in-use": "Username is already taken.",
+  "auth/invalid-credential": "Wrong username or password.",
+  "auth/weak-password": "Password must be at least 6 characters.",
+  "auth/too-many-requests": "Too many attempts, try again later.",
+  "permission-denied": "Not allowed."
+};
+const errText = (e, id = "err") => $(id).textContent = MSG[e.code] || e.message || "Something went wrong.";
+
+// ---------- hati latar ----------
+const deco = $("deco");
+for (let i = 0; i < 18; i++) {
+  const h = document.createElement("span");
+  h.textContent = i % 2 ? "♥" : "♡";
+  h.style.left = Math.random() * 100 + "%";
+  h.style.top = Math.random() * 100 + "%";
+  h.style.fontSize = (14 + Math.random() * 22) + "px";
+  h.style.transform = "rotate(" + (Math.random() * 40 - 20) + "deg)";
+  deco.append(h);
+}
+
+// ---------- hati saat layar diketuk ----------
+document.addEventListener("pointerdown", e => {
+  const col = ["#ff7aa2", "#ff5c8a", "#ffa3c1", "#ff3d7f", "#ffc2d9"];
+  const sym = ["♥", "♥", "♡", "💕"];
+  for (let i = 0; i < 5; i++) {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = sym[i % sym.length];
+    h.style.left = (e.clientX + (Math.random() * 60 - 30)) + "px";
+    h.style.top = (e.clientY + (Math.random() * 20 - 10)) + "px";
+    h.style.color = col[i];
+    h.style.fontSize = (18 + Math.random() * 12) + "px";
+    h.style.animationDelay = (Math.random() * 0.15) + "s";
+    document.body.append(h);
+    setTimeout(() => h.remove(), 1300);
+  }
+});
 
 // ---------- login ----------
-$("sw").onclick=()=>{isReg=!isReg;$("go").textContent=isReg?"Create account":"Sign in";$("sw").textContent=isReg?"Already have an account? Sign in":"Don't have an account? Create account";$("mode").textContent=isReg?"Create an account (lowercase letters, numbers, _ or .)":"Sign in to continue.";$("err").textContent=""};
-$("sh").onchange=e=>$("pw").type=e.target.checked?"text":"password";
-$("go").onclick=async()=>{
- const u=$("un").value.trim().toLowerCase(),p=$("pw").value;$("err").textContent="";
- if(!/^[a-z0-9_.]{3,20}$/.test(u))return $("err").textContent="Username must be 3–20 characters: lowercase letters, numbers, _ or .";
- $("go").disabled=true;
- try{
-  if(isReg){reg=true;const c=await createUserWithEmailAndPassword(auth,u+DOM,p);
-   await setDoc(doc(db,"users",c.user.uid),{username:u,role:"user",created:serverTimestamp()});reg=false;await boot(c.user)}
-  else await signInWithEmailAndPassword(auth,u+DOM,p);
- }catch(e){reg=false;errText(e)}
- $("go").disabled=false};
-$("out").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{if(reg)return;u?boot(u):logoutUI()});
+$("sw").onclick = () => {
+  isReg = !isReg;
+  $("go").textContent = isReg ? "Create account" : "Sign in";
+  $("sw").textContent = isReg ? "Already have an account? Sign in" : "Don't have an account? Create account";
+  $("mode").textContent = isReg ? "Create an account (lowercase letters, numbers, _ or .)" : "Sign in to continue.";
+  $("err").textContent = "";
+};
+$("sh").onchange = e => $("pw").type = e.target.checked ? "text" : "password";
 
-function logoutUI(){unsubs.forEach(f=>f());unsubs=[];me=null;posts=[];$("auth").hidden=false;$("app").hidden=true;$("pw").value=""}
-function view(id,push=true){
- ["home","pin","content","admin","own"].forEach(v=>$(v).hidden=v!==id);
- $("menu").hidden=true;
- if(push)history.pushState({v:id},"");
-}
-window.addEventListener("popstate",e=>view((e.state&&e.state.v)||"home",false));
-history.replaceState({v:"home"},"");
+$("go").onclick = async () => {
+  const u = $("un").value.trim().toLowerCase(), p = $("pw").value;
+  $("err").textContent = "";
+  if (!/^[a-z0-9_.]{3,20}$/.test(u))
+    return $("err").textContent = "Username must be 3–20 characters: lowercase letters, numbers, _ or .";
+  $("go").disabled = true;
+  try {
+    if (isReg) {
+      reg = true;
+      const c = await createUserWithEmailAndPassword(auth, u + DOM, p);
+      await setDoc(doc(db, "users", c.user.uid), {username: u, role: "user", created: serverTimestamp()});
+      reg = false;
+      await boot(c.user);
+    } else {
+      await signInWithEmailAndPassword(auth, u + DOM, p);
+    }
+  } catch (e) {
+    reg = false;
+    errText(e);
+  }
+  $("go").disabled = false;
+};
+$("out").onclick = () => signOut(auth);
+onAuthStateChanged(auth, u => { if (reg) return; u ? boot(u) : logoutUI(); });
 
-async function boot(user){
- const s=await getDoc(doc(db,"users",user.uid)).catch(()=>null);
- if(!s||!s.exists()){await signOut(auth);$("err").textContent="Account not found or has been deleted.";return}
- const un=s.data().username;
- const role=un===OWNER?"owner":(un===ADMIN2||s.data().role==="admin")?"admin":"user";
- me={uid:user.uid,un,role};
- $("admin-btn").hidden=role==="user";
- $("own-btn").hidden=role!=="owner";
- $("auth").hidden=true;$("app").hidden=false;$("err").textContent="";
- view("home",false);
- unsubs.push(onSnapshot(query(collection(db,"posts"),orderBy("ts","desc")),snap=>{
-  posts=[];snap.forEach(d=>posts.push({id:d.id,...d.data()}));renderFeed();renderAdmin()},e=>console.error(e)));
- if(role==="owner")unsubs.push(onSnapshot(collection(db,"users"),renderUsers));
+function logoutUI() {
+  unsubs.forEach(f => f());
+  unsubs = []; me = null; posts = [];
+  $("auth").hidden = false; $("app").hidden = true; $("pw").value = "";
 }
 
 // ---------- navigasi ----------
-$("gear").onclick=()=>$("menu").hidden=!$("menu").hidden;
-$("admin-btn").onclick=()=>view("admin");
-$("own-btn").onclick=()=>view("own");
-document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{target=b.dataset.s;pinBuf="";drawPin();$("pinerr").textContent="";view("pin")});
+function view(id, push = true) {
+  ["home", "pin", "content", "admin", "own"].forEach(v => $(v).hidden = v !== id);
+  $("menu").hidden = true;
+  if (push) history.pushState({v: id}, "");
+}
+window.addEventListener("popstate", e => view((e.state && e.state.v) || "home", false));
+history.replaceState({v: "home"}, "");
+
+async function boot(user) {
+  const s = await getDoc(doc(db, "users", user.uid)).catch(() => null);
+  if (!s || !s.exists()) {
+    await signOut(auth);
+    $("err").textContent = "Account not found or has been deleted.";
+    return;
+  }
+  const un = s.data().username;
+  const role = un === OWNER ? "owner" : (un === ADMIN2 || s.data().role === "admin") ? "admin" : "user";
+  me = {uid: user.uid, un, role};
+  $("admin-btn").hidden = role === "user";
+  $("own-btn").hidden = role !== "owner";
+  $("auth").hidden = true; $("app").hidden = false; $("err").textContent = "";
+  view("home", false);
+  unsubs.push(onSnapshot(query(collection(db, "posts"), orderBy("ts", "desc")), snap => {
+    posts = [];
+    snap.forEach(d => posts.push({id: d.id, ...d.data()}));
+    renderFeed();
+    renderAdmin();
+  }, e => console.error(e)));
+  if (role === "owner") unsubs.push(onSnapshot(collection(db, "users"), renderUsers));
+}
+
+$("gear").onclick = () => $("menu").hidden = !$("menu").hidden;
+$("admin-btn").onclick = () => view("admin");
+$("own-btn").onclick = () => view("own");
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+  target = b.dataset.s; pinBuf = ""; drawPin(); $("pinerr").textContent = ""; view("pin");
+});
 
 // ---------- PIN ----------
-const boxes=$("boxes");for(let i=0;i<8;i++){const d=document.createElement("div");d.className="pinbox";boxes.append(d)}
-["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(k=>{
- const b=document.createElement("button");
- if(!k)b.className="blank";
- b.textContent=k;
- b.onclick=()=>{
-  if(k==="⌫")pinBuf=pinBuf.slice(0,-1);
-  else if(k&&pinBuf.length<8)pinBuf+=k;
-  drawPin();
-  if(pinBuf.length===8){
-   if(pinBuf===PIN){pinBuf="";drawPin();openContent()}
-   else{pinBuf="";drawPin();$("pinerr").textContent="Wrong PIN."}
-  }
- };
- $("keys").append(b)});
-function drawPin(){[...boxes.children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length))}
+const boxes = $("boxes");
+for (let i = 0; i < 8; i++) {
+  const d = document.createElement("div");
+  d.className = "pinbox";
+  boxes.append(d);
+}
+["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].forEach(k => {
+  const b = document.createElement("button");
+  if (!k) b.className = "blank";
+  b.textContent = k;
+  b.onclick = () => {
+    if (k === "⌫") pinBuf = pinBuf.slice(0, -1);
+    else if (k && pinBuf.length < 8) pinBuf += k;
+    drawPin();
+    if (pinBuf.length === 8) {
+      if (pinBuf === PIN) { pinBuf = ""; drawPin(); openContent(); }
+      else { pinBuf = ""; drawPin(); $("pinerr").textContent = "Wrong PIN."; }
+    }
+  };
+  $("keys").append(b);
+});
+function drawPin() {
+  [...boxes.children].forEach((d, i) => d.classList.toggle("on", i < pinBuf.length));
+}
 
 // ---------- emoji gaya iOS (gambar Apple) ----------
-const EMO=/\p{Extended_Pictographic}(?:\uFE0F|\u20E3|\u200D\p{Extended_Pictographic}\uFE0F?|\p{Emoji_Modifier})*/gu;
-function emojiURL(e){const cps=[...e].map(c=>c.codePointAt(0).toString(16)).filter(h=>h!=="fe0f");
- return "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/"+cps.join("-")+".png"}
-function fillText(el,text){
- el.textContent="";let last=0;
- for(const m of text.matchAll(EMO)){
-  if(m.index>last)el.append(text.slice(last,m.index));
-  const raw=m[0],img=document.createElement("img");
-  img.className="emo";img.alt=raw;img.src=emojiURL(raw);
-  img.onerror=()=>img.replaceWith(raw);
-  el.append(img);last=m.index+raw.length;
- }
- if(last<text.length)el.append(text.slice(last));
+const EMO = /\p{Extended_Pictographic}(?:\uFE0F|\u20E3|\u200D\p{Extended_Pictographic}\uFE0F?|\p{Emoji_Modifier})*/gu;
+function emojiURL(e) {
+  const cps = [...e].map(c => c.codePointAt(0).toString(16)).filter(h => h !== "fe0f");
+  return "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/" + cps.join("-") + ".png";
+}
+function fillText(el, text) {
+  el.textContent = "";
+  let last = 0;
+  for (const m of text.matchAll(EMO)) {
+    if (m.index > last) el.append(text.slice(last, m.index));
+    const raw = m[0], img = document.createElement("img");
+    img.className = "emo"; img.alt = raw; img.src = emojiURL(raw);
+    img.onerror = () => img.replaceWith(raw);
+    el.append(img);
+    last = m.index + raw.length;
+  }
+  if (last < text.length) el.append(text.slice(last));
 }
 
 // ---------- album ----------
-function openContent(){
- $("ctitle").textContent=SECTIONS[target];
- $("csub").hidden=target!=="memories";$("csub").textContent="Together since November 19, 2026";
- view("content");renderFeed();
+function openContent() {
+  $("ctitle").textContent = SECTIONS[target];
+  $("csub").hidden = target !== "memories";
+  $("csub").textContent = "Together since November 19, 2026";
+  view("content");
+  renderFeed();
 }
-function renderFeed(){
- const f=$("feed");f.textContent="";
- const list=posts.filter(p=>(p.s||"memories")===target);
- if(!list.length){f.textContent="No posts yet.";f.style.textAlign="center";return}
- f.style.textAlign="left";
- list.forEach(p=>{
-  const c=document.createElement("div");c.className="post";
-  if(p.photo){const i=document.createElement("img");i.src=p.photo;c.append(i)}
-  if(p.text){const t=document.createElement("div");t.className="ptext";fillText(t,p.text);c.append(t)}
-  f.append(c)});
+function renderFeed() {
+  const f = $("feed");
+  f.textContent = "";
+  const list = posts.filter(p => (p.s || "memories") === target);
+  if (!list.length) { f.textContent = "No posts yet."; f.style.textAlign = "center"; return; }
+  f.style.textAlign = "left";
+  list.forEach(p => {
+    const c = document.createElement("div");
+    c.className = "post";
+    if (p.photo) { const i = document.createElement("img"); i.src = p.photo; c.append(i); }
+    if (p.text) { const t = document.createElement("div"); t.className = "ptext"; fillText(t, p.text); c.append(t); }
+    f.append(c);
+  });
 }
 
-// ---------- admin ----------
-async function shrink(file){
- const url=URL.createObjectURL(file);
- try{
-  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("This photo format can't be read. Try a JPG or PNG photo."));i.src=url});
-  const k=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
-  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
-  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  return c.toDataURL("image/jpeg",.72);
- }finally{URL.revokeObjectURL(url)}
-}
-$("post").onclick=async()=>{
- $("perr").textContent="";
- const t=$("tx").value.trim(),files=[...$("ph").files];
- if(!t&&!files.length)return $("perr").textContent="Write some text or pick a photo.";
- $("post").disabled=true;
- try{
-  const sec=$("sel").value;
-  if(!files.length){
-   await addDoc(collection(db,"posts"),{text:t,s:sec,by:me.un,uid:me.uid,ts:serverTimestamp()});
-  }else{
-   for(let i=0;i<files.length;i++){
-    const photo=await shrink(files[i]);
-    if(photo.length>900000)throw{message:"A photo is too large. Try a smaller one."};
-    await addDoc(collection(db,"posts"),{text:i===0?t:"",s:sec,photo,by:me.un,uid:me.uid,ts:serverTimestamp()});
-   }
+// ---------- admin: tambah konten ----------
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error("This photo format can't be read. Try a JPG or PNG photo."));
+      i.src = url;
+    });
+    const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k);
+    c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", .72);
+  } finally {
+    URL.revokeObjectURL(url);
   }
-  $("tx").value="";$("ph").value="";$("perr").textContent="Saved.";
- }catch(e){errText(e,"perr")}
- $("post").disabled=false};
+}
 
-function renderAdmin(){
- const l=$("alist");if(!me)return;l.textContent="";
- const mine=posts.filter(p=>me.role==="owner"||p.uid===me.uid);
- if(!mine.length){l.textContent="Nothing added yet.";l.style.padding="12px 0";return}
- mine.forEach(p=>{
-  const row=document.createElement("div");row.className="aitem";
-  if(p.photo){const im=document.createElement("img");im.src=p.photo;row.append(im)}
-  const info=document.createElement("div");info.style.flex="1";
-  const lab=document.createElement("div");lab.style.cssText="font-size:14px;opacity:.7";lab.textContent=SECTIONS[p.s||"memories"]+" · "+p.by;
-  const tx=document.createElement("div");fillText(tx,p.text?(p.text.length>60?p.text.slice(0,60)+"…":p.text):"(photo only)");
-  info.append(lab,tx);
-  const btns=document.createElement("div");btns.style.cssText="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end";
-  const ed=document.createElement("button");ed.className="small";ed.textContent="Edit";
-  ed.onclick=()=>{
-   const ta=document.createElement("textarea");ta.value=p.text||"";
-   const sv=document.createElement("button");sv.className="small";sv.textContent="Save";
-   sv.onclick=async()=>{try{await updateDoc(doc(db,"posts",p.id),{text:ta.value.trim()})}catch(e){errText(e,"perr")}};
-   info.replaceChildren(lab,ta);btns.replaceChildren(sv);
-  };
-  const del=document.createElement("button");del.className="small";del.textContent="Delete";
-  del.onclick=()=>confirm("Delete this post?")&&deleteDoc(doc(db,"posts",p.id));
-  btns.append(ed,del);
-  row.append(info,btns);l.append(row);
- });
+$("post").onclick = async () => {
+  $("perr").textContent = "";
+  const t = $("tx").value.trim(), files = [...$("ph").files];
+  if (!t && !files.length) return $("perr").textContent = "Write some text or pick a photo.";
+  $("post").disabled = true;
+  try {
+    const sec = $("sel").value;
+    if (!files.length) {
+      await addDoc(collection(db, "posts"), {text: t, s: sec, by: me.un, uid: me.uid, ts: serverTimestamp()});
+    } else {
+      for (let i = 0; i < files.length; i++) {
+        const photo = await shrink(files[i]);
+        if (photo.length > 900000) throw {message: "A photo is too large. Try a smaller one."};
+        await addDoc(collection(db, "posts"), {text: i === 0 ? t : "", s: sec, photo, by: me.un, uid: me.uid, ts: serverTimestamp()});
+      }
+    }
+    $("tx").value = ""; $("ph").value = ""; $("perr").textContent = "Saved.";
+  } catch (e) {
+    errText(e, "perr");
+  }
+  $("post").disabled = false;
+};
+
+function renderAdmin() {
+  const l = $("alist");
+  if (!me) return;
+  l.textContent = "";
+  const mine = posts.filter(p => me.role === "owner" || p.uid === me.uid);
+  if (!mine.length) { l.textContent = "Nothing added yet."; l.style.padding = "12px 0"; return; }
+  mine.forEach(p => {
+    const row = document.createElement("div");
+    row.className = "aitem";
+    if (p.photo) { const im = document.createElement("img"); im.src = p.photo; row.append(im); }
+
+    const info = document.createElement("div");
+    info.style.flex = "1";
+    const lab = document.createElement("div");
+    lab.style.cssText = "font-size:14px;opacity:.7";
+    lab.textContent = SECTIONS[p.s || "memories"] + " · " + p.by;
+    const tx = document.createElement("div");
+    fillText(tx, p.text ? (p.text.length > 60 ? p.text.slice(0, 60) + "…" : p.text) : "(photo only)");
+    info.append(lab, tx);
+
+    const btns = document.createElement("div");
+    btns.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end";
+    const ed = document.createElement("button");
+    ed.className = "small"; ed.textContent = "Edit";
+    ed.onclick = () => {
+      const ta = document.createElement("textarea");
+      ta.value = p.text || "";
+      const sv = document.createElement("button");
+      sv.className = "small"; sv.textContent = "Save";
+      sv.onclick = async () => {
+        try { await updateDoc(doc(db, "posts", p.id), {text: ta.value.trim()}); }
+        catch (e) { errText(e, "perr"); }
+      };
+      info.replaceChildren(lab, ta);
+      btns.replaceChildren(sv);
+    };
+    const del = document.createElement("button");
+    del.className = "small"; del.textContent = "Delete";
+    del.onclick = () => { if (confirm("Delete this post?")) deleteDoc(doc(db, "posts", p.id)); };
+    btns.append(ed, del);
+
+    row.append(info, btns);
+    l.append(row);
+  });
 }
 
 // ---------- kelola akun (owner) ----------
-function renderUsers(snap){
- const l=$("ul");l.textContent="";
- snap.forEach(d=>{const u=d.data();if(u.username===OWNER)return;
-  const r=document.createElement("div");r.className="urow";
-  const n=document.createElement("span");n.textContent=u.username+" ("+(u.username===ADMIN2?"admin":u.role)+")";r.append(n);
-  const g=document.createElement("span");
-  if(u.username!==ADMIN2){const b=document.createElement("button");b.className="small";b.textContent=u.role==="admin"?"Make user":"Make admin";
-   b.onclick=()=>updateDoc(doc(db,"users",d.id),{role:u.role==="admin"?"user":"admin"});g.append(b)}
-  const x=document.createElement("button");x.className="small";x.textContent="Delete";x.style.marginLeft="6px";
-  x.onclick=()=>confirm("Delete account "+u.username+"?")&&deleteDoc(doc(db,"users",d.id));g.append(x);r.append(g);l.append(r)});
- if(!l.children.length)l.textContent="No other users yet.";
+function renderUsers(snap) {
+  const l = $("ul");
+  l.textContent = "";
+  snap.forEach(d => {
+    const u = d.data();
+    if (u.username === OWNER) return;
+    const r = document.createElement("div");
+    r.className = "urow";
+    const n = document.createElement("span");
+    n.textContent = u.username + " (" + (u.username === ADMIN2 ? "admin" : u.role) + ")";
+    r.append(n);
+
+    const g = document.createElement("span");
+    if (u.username !== ADMIN2) {
+      const b = document.createElement("button");
+      b.className = "small";
+      b.textContent = u.role === "admin" ? "Make user" : "Make admin";
+      b.onclick = () => updateDoc(doc(db, "users", d.id), {role: u.role === "admin" ? "user" : "admin"});
+      g.append(b);
+    }
+    const x = document.createElement("button");
+    x.className = "small"; x.textContent = "Delete"; x.style.marginLeft = "6px";
+    x.onclick = () => { if (confirm("Delete account " + u.username + "?")) deleteDoc(doc(db, "users", d.id)); };
+    g.append(x);
+    r.append(g);
+    l.append(r);
+  });
+  if (!l.children.length) l.textContent = "No other users yet.";
+}
+
+// ---------- service worker (agar bisa dipasang sebagai aplikasi) ----------
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.error(e)));
 }
 </script>
-</body></html>
+</body>
+</html>
