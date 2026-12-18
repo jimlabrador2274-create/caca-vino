@@ -90,6 +90,8 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
 #auth { display: grid; place-items: center; min-height: 90vh; }
 .login { width: 100%; max-width: 340px; }
 .login p { font-size: 26px; margin: 0 0 22px; }
+.swrap { text-align: center; margin: 22px 0 0; }
+#sw { font-size: 20px; white-space: nowrap; display: inline-block; }
 .login input { margin-bottom: 12px; padding: 14px 16px; }
 .login button { width: 100%; padding: 14px; font-size: 20px; margin-top: 4px; }
 .sh { display: flex; gap: 8px; justify-content: center; align-items: center;
@@ -193,7 +195,7 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
     <label class="sh"><input id="sh" type="checkbox"> Show password</label>
     <button id="go">Sign in</button>
     <div class="err" id="err" role="alert"></div>
-    <p><a id="sw">Don't have an account? Create account</a></p>
+    <p class="swrap"><a id="sw">Create an account</a></p>
   </div>
 </div>
 
@@ -323,7 +325,7 @@ document.addEventListener("pointerdown", e => {
 $("sw").onclick = () => {
   isReg = !isReg;
   $("go").textContent = isReg ? "Create account" : "Sign in";
-  $("sw").textContent = isReg ? "Already have an account? Sign in" : "Don't have an account? Create account";
+  $("sw").textContent = isReg ? "Back to sign in" : "Create an account";
   $("mode").textContent = isReg ? "Create an account (lowercase letters, numbers, _ or .)" : "Sign in to continue.";
   $("err").textContent = "";
 };
