@@ -443,7 +443,7 @@ function renderFeed() {
   list.forEach(p => {
     const c = document.createElement("div");
     c.className = "post";
-    if (p.photo) { const i = document.createElement("img"); i.src = p.photo; c.append(i); }
+    if (p.photo) { const i = document.createElement("img"); i.decoding = "async"; i.src = p.photo; c.append(i); }
     if (p.text) { const t = document.createElement("div"); t.className = "ptext"; fillText(t, p.text); c.append(t); }
     f.append(c);
   });
@@ -502,7 +502,7 @@ function renderAdmin() {
   mine.forEach(p => {
     const row = document.createElement("div");
     row.className = "aitem";
-    if (p.photo) { const im = document.createElement("img"); im.src = p.photo; row.append(im); }
+    if (p.photo) { const im = document.createElement("img"); im.decoding = "async"; im.src = p.photo; row.append(im); }
 
     const info = document.createElement("div");
     info.style.flex = "1";
