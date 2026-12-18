@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.jimlabrador2274_create.twa",
+        "sha256_cert_fingerprints": ["3B:6F:66:F8:D5:C4:A8:30:8C:1A:D4:93:37:23:F5:4B:7E:57:18:1A:77:4B:E0:95:DE:5E:B8:F8:E5:2A:06:64"]
+      }
+    }]
