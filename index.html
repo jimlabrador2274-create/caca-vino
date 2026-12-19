@@ -132,7 +132,6 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
   font: 18px Georgia, serif; color: #17324f;
   box-shadow: 0 8px 28px rgba(255, 143, 184, .25), inset 0 1px 0 rgba(255, 255, 255, .8);
 }
-.card-btn:active { transform: scale(.96); transition: transform .15s; }
 .card-btn img {
   width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px;
   display: block; margin-bottom: 8px; background: #dfeeff;
@@ -219,6 +218,71 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
   display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap;
   margin-bottom: 8px; background: #fffa; border: 1px solid #9cc4e8; border-radius: 14px; padding: 10px;
 }
+
+/* ===== spring, morph, stagger, liquid glass, shared element ===== */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.9%, 1.077 23.3%, 1.094 25%, 1.099 26.9%, 1.087 28.9%, 1.057 31.7%, 1.017 35.1%, 0.998 38%, 0.991 41.5%, 0.998 47%, 1.004 53%, 1); }
+}
+
+/* morph: setiap tombol berubah bentuk saat ditekan, lalu memantul kembali (spring) */
+button { transition: border-radius .45s var(--spring), transform .45s var(--spring), box-shadow .3s ease, background-color .2s ease; }
+button:active:not(:disabled) { border-radius: 28px; transform: scale(.93); }
+.small:active:not(:disabled) { border-radius: 20px; }
+.card-btn:active { border-radius: 38px; transform: scale(.95); }
+.keys button:active:not(:disabled) { border-radius: 50%; transform: scale(.88); }
+#gear:active { animation: none; border-radius: 18px; transform: scale(.86) rotate(-10deg); }
+
+/* stagger: elemen muncul berurutan */
+.stg { animation: stg .6s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes stg { from { opacity: 0; translate: 0 18px; scale: .94; } }
+
+/* liquid glass */
+.card-btn, .panel, .acard, .urow {
+  position: relative; isolation: isolate;
+  background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.2));
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 14px 34px rgba(23,50,79,.14), inset 0 1px 1px rgba(255,255,255,.95), inset 0 -10px 22px rgba(255,255,255,.2);
+}
+.card-btn::before, .panel::before, .acard::before, .urow::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(130% 70% at 18% -10%, rgba(255,255,255,.85), transparent 58%),
+    radial-gradient(90% 60% at 100% 110%, rgba(255,190,215,.35), transparent 60%);
+}
+.card-btn, .acard { border-radius: 24px; }
+.keys button {
+  background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.5));
+  border: 1px solid rgba(255,255,255,.85); border-radius: 22px;
+  box-shadow: inset 0 1px 1px #fff, 0 8px 18px rgba(23,50,79,.1);
+}
+.pinbox { background: rgba(255,255,255,.7); border-color: rgba(91,147,199,.7); box-shadow: inset 0 2px 6px rgba(23,50,79,.08); }
+#gear { position: relative; overflow: hidden; }
+#gear::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(100% 70% at 30% 0%, rgba(255,255,255,.65), transparent 60%);
+}
+
+/* shared element: foto kartu berpindah halus ke halaman berikutnya */
+.hero { display: block; margin: 6px auto 14px; width: 112px; height: 150px; object-fit: cover; border-radius: 22px; box-shadow: 0 14px 30px rgba(23,50,79,.2); background: #dfeeff; }
+.hero.small { width: 84px; height: 112px; border-radius: 18px; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: vtOut .24s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vtIn .5s var(--spring) both; }
+html[data-dir="back"]::view-transition-old(root) { animation-name: vtOutBack; }
+html[data-dir="back"]::view-transition-new(root) { animation-name: vtInBack; }
+@keyframes vtOut { to { opacity: 0; transform: scale(1.12); } }
+@keyframes vtIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes vtOutBack { to { opacity: 0; transform: scale(.9); } }
+@keyframes vtInBack { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: none; } }
+::view-transition-group(hero) { animation-duration: .6s; animation-timing-function: var(--spring); }
+::view-transition-old(hero), ::view-transition-new(hero) { width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stg { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -260,6 +324,7 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
 
   <section id="pin" hidden>
     <h1 class="brand">For Caca</h1>
+    <img id="pinHero" class="hero" alt="">
     <p>From Vino. Enter our anniversary date</p>
     <div class="pinbar" id="boxes"></div>
     <div class="keys" id="keys"></div>
@@ -267,6 +332,7 @@ a { color: #17324f; cursor: pointer; text-decoration: underline; }
   </section>
 
   <section id="content" hidden>
+    <img id="contentHero" class="hero small" alt="">
     <h2 id="ctitle" class="ptitle"></h2>
     <p id="csub" class="psub" hidden></p>
     <div class="feed" id="feed"></div>
@@ -401,14 +467,87 @@ function logoutUI() {
   $("auth").hidden = false; $("app").hidden = true; $("pw").value = "";
 }
 
+// ---------- gerak: spring, stagger, layout (FLIP), exit, shared element ----------
+const IMGS = {memories: "img/memories.webp", vino: "img/vino.webp", caca: "img/caca.webp"};
+const SPRING = "cubic-bezier(.34,1.56,.64,1)";
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setHero() { $("pinHero").src = IMGS[target]; $("contentHero").src = IMGS[target]; }
+
+// stagger: elemen di satu halaman muncul berurutan
+function stagger(section) {
+  if (reduced()) return;
+  section.querySelectorAll(".card-btn, .keys button, .aitem, .urow, .acard").forEach((el, i) => {
+    el.style.setProperty("--i", i);
+    el.classList.remove("stg"); void el.offsetWidth; el.classList.add("stg");
+  });
+}
+
+// layout animation (FLIP): elemen yang bergeser meluncur ke posisi barunya
+function snapRects(box) {
+  const m = new Map();
+  box.querySelectorAll("[data-k]").forEach(e => m.set(e.dataset.k, e.getBoundingClientRect()));
+  return m;
+}
+function flip(box, prev, opts = {}) {
+  if (reduced()) return;
+  const enter = opts.enter !== false;
+  box.querySelectorAll("[data-k]").forEach(e => {
+    const a = prev.get(e.dataset.k), b = e.getBoundingClientRect();
+    if (a) {
+      const dx = a.left - b.left, dy = a.top - b.top;
+      if (dx || dy) e.animate([{translate: dx + "px " + dy + "px"}, {translate: "0 0"}], {duration: 450, easing: SPRING});
+    } else if (enter && prev.size) {
+      e.animate([{opacity: 0, scale: .88}, {opacity: 1, scale: 1}], {duration: 380, easing: SPRING});
+    }
+  });
+}
+
+// exit animation: elemen keluar dulu, baru dihapus
+function exitThen(el, fn) {
+  if (reduced()) { fn(); return; }
+  el.style.pointerEvents = "none";
+  el.animate(
+    [{opacity: 1, scale: 1, translate: "0 0"}, {opacity: 0, scale: .86, translate: "60px 0"}],
+    {duration: 280, easing: "cubic-bezier(.5,0,1,1)", fill: "forwards"}
+  ).finished.then(fn).catch(fn);
+}
+
+// shared element: foto yang sama berpindah antar halaman
+function heroFor(viewId) {
+  if (viewId === "home") return document.querySelector('.card-btn[data-s="' + target + '"] img');
+  if (viewId === "pin") return $("pinHero");
+  if (viewId === "content") return $("contentHero");
+  return null;
+}
+
 // ---------- navigasi ----------
 function view(id, push = true) {
   const names = ["home", "pin", "content", "admin", "own"];
   const dir = push ? "fwd" : "back";
   const next = $(id);
-  const cur = names.map($).find(e => !e.hidden && e !== next);
+  const curId = names.find(n => !$(n).hidden && n !== id);
+  const cur = curId ? $(curId) : null;
   if (push) history.pushState({v: id}, "");
   $("menu").hidden = true;
+
+  // jalur utama: View Transitions API (shared element + zoom spring)
+  if (document.startViewTransition && !reduced()) {
+    const srcHero = curId ? heroFor(curId) : null;
+    const dstHero = heroFor(id);
+    const useHero = !!(srcHero && dstHero);
+    document.documentElement.dataset.dir = dir;
+    if (useHero) srcHero.style.viewTransitionName = "hero";
+    const vt = document.startViewTransition(() => {
+      if (useHero) srcHero.style.viewTransitionName = "";
+      names.forEach(n => { $(n).hidden = n !== id; });
+      if (useHero) dstHero.style.viewTransitionName = "hero";
+      stagger(next);
+    });
+    vt.finished.finally(() => { if (dstHero) dstHero.style.viewTransitionName = ""; });
+    return;
+  }
+
+  // cadangan untuk browser yang belum mendukung
   names.forEach(n => { const e = $(n); if (e !== next && e !== cur) e.hidden = true; });
   if (cur) {
     cur.classList.remove("enter", "fwd", "back");
@@ -422,6 +561,7 @@ function view(id, push = true) {
   void next.offsetWidth;
   next.classList.add("enter", dir);
   setTimeout(() => next.classList.remove("enter", "fwd", "back"), 480);
+  stagger(next);
 }
 window.addEventListener("popstate", e => view((e.state && e.state.v) || "home", false));
 history.replaceState({v: "home"}, "");
@@ -453,7 +593,7 @@ $("gear").onclick = () => $("menu").hidden = !$("menu").hidden;
 $("admin-btn").onclick = () => view("admin");
 $("own-btn").onclick = () => view("own");
 document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
-  target = b.dataset.s; pinBuf = ""; drawPin(); $("pinerr").textContent = ""; view("pin");
+  target = b.dataset.s; pinBuf = ""; drawPin(); $("pinerr").textContent = ""; setHero(); view("pin");
 });
 
 // ---------- PIN ----------
@@ -511,6 +651,7 @@ const revealIO = new IntersectionObserver(entries => {
 
 // ---------- album ----------
 function openContent() {
+  setHero();
   $("ctitle").textContent = SECTIONS[target];
   $("csub").hidden = target !== "memories";
   $("csub").textContent = "Together since November 19, 2026";
@@ -519,6 +660,7 @@ function openContent() {
 }
 function renderFeed() {
   const f = $("feed");
+  const prev = snapRects(f);
   f.textContent = "";
   const list = posts.filter(p => (p.s || "memories") === target);
   if (!list.length) { f.textContent = "No posts yet."; f.style.textAlign = "center"; return; }
@@ -526,11 +668,13 @@ function renderFeed() {
   list.forEach(p => {
     const c = document.createElement("div");
     c.className = "post reveal";
+    c.dataset.k = p.id;
     if (p.photo) { const i = document.createElement("img"); i.decoding = "async"; i.src = p.photo; c.append(i); }
     if (p.text) { const t = document.createElement("div"); t.className = "ptext"; fillText(t, p.text); c.append(t); }
     f.append(c);
     revealIO.observe(c);
   });
+  flip(f, prev, {enter: false});
 }
 
 // ---------- admin: tambah konten ----------
@@ -580,12 +724,14 @@ $("post").onclick = async () => {
 function renderAdmin() {
   const l = $("alist");
   if (!me) return;
+  const prev = snapRects(l);
   l.textContent = "";
   const mine = posts.filter(p => me.role === "owner" || p.uid === me.uid);
   if (!mine.length) { l.textContent = "Nothing added yet."; l.style.padding = "12px 0"; return; }
   mine.forEach(p => {
     const row = document.createElement("div");
     row.className = "aitem";
+    row.dataset.k = p.id;
     if (p.photo) { const im = document.createElement("img"); im.decoding = "async"; im.src = p.photo; row.append(im); }
 
     const info = document.createElement("div");
@@ -615,23 +761,26 @@ function renderAdmin() {
     };
     const del = document.createElement("button");
     del.className = "small"; del.textContent = "Delete";
-    del.onclick = () => { if (confirm("Delete this post?")) deleteDoc(doc(db, "posts", p.id)); };
+    del.onclick = () => { if (confirm("Delete this post?")) exitThen(row, () => deleteDoc(doc(db, "posts", p.id))); };
     btns.append(ed, del);
 
     row.append(info, btns);
     l.append(row);
   });
+  flip(l, prev);
 }
 
 // ---------- kelola akun (owner) ----------
 function renderUsers(snap) {
   const l = $("ul");
+  const prev = snapRects(l);
   l.textContent = "";
   snap.forEach(d => {
     const u = d.data();
     if (u.username === OWNER) return;
     const r = document.createElement("div");
     r.className = "urow";
+    r.dataset.k = d.id;
     const n = document.createElement("span");
     n.textContent = u.username + " (" + (u.username === ADMIN2 ? "admin" : u.role) + ")";
     r.append(n);
@@ -646,11 +795,12 @@ function renderUsers(snap) {
     }
     const x = document.createElement("button");
     x.className = "small"; x.textContent = "Delete"; x.style.marginLeft = "6px";
-    x.onclick = () => { if (confirm("Delete account " + u.username + "?")) deleteDoc(doc(db, "users", d.id)); };
+    x.onclick = () => { if (confirm("Delete account " + u.username + "?")) exitThen(r, () => deleteDoc(doc(db, "users", d.id))); };
     g.append(x);
     r.append(g);
     l.append(r);
   });
+  flip(l, prev);
   if (!l.children.length) l.textContent = "No other users yet.";
 }
 
