@@ -283,11 +283,30 @@ html[data-dir="back"]::view-transition-new(root) { animation-name: vtInBack; }
   .stg { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ===== intro saat aplikasi dibuka ===== */
+#splash { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #bcdfff; pointer-events: none; overflow: hidden; }
+#splash img { width: 144px; height: 144px; object-fit: cover; border-radius: 40px; box-shadow: 0 20px 44px rgba(23,50,79,.3); animation: logoIn .9s var(--spring) both; }
+#splash.beat img { animation: logoBeat .6s ease-in-out; }
+#splash.out { animation: splashOut .5s cubic-bezier(.5, 0, .2, 1) forwards; }
+#splash.out img { animation: logoOut .5s cubic-bezier(.5, 0, 1, .5) forwards; }
+.sp-heart { position: absolute; left: 50%; top: 50%; font-size: 24px; opacity: 0; animation: spBurst .9s ease-out forwards; }
+@keyframes logoIn { 0% { opacity: 0; transform: scale(.5) rotate(-8deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes logoBeat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.14); } 60% { transform: scale(.98); } 80% { transform: scale(1.06); } }
+@keyframes logoOut { to { transform: scale(1.9); opacity: 0; } }
+@keyframes splashOut { to { opacity: 0; } }
+@keyframes spBurst {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) { #splash { display: none; } }
 </style>
 </head>
 <body>
 <div id="deco"></div>
 <div id="flash"></div>
+<div id="splash" aria-hidden="true"><img src="icon-512.png" alt="" decoding="async"></div>
 
 <!-- ===== Login ===== -->
 <div id="auth" class="wrap">
@@ -803,6 +822,30 @@ function renderUsers(snap) {
   flip(l, prev);
   if (!l.children.length) l.textContent = "No other users yet.";
 }
+
+// ---------- intro saat aplikasi dibuka ----------
+(function intro() {
+  const sp = $("splash");
+  let seen = false;
+  try { seen = sessionStorage.getItem("introSeen") === "1"; sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+  if (seen || reduced()) { sp.remove(); return; }
+  const colors = ["#ff5c8a", "#ff9fc0", "#ff7aa2", "#ffc2d9"];
+  const N = 14;
+  for (let i = 0; i < N; i++) {
+    const h = document.createElement("span");
+    h.className = "sp-heart";
+    h.textContent = i % 3 ? "♥" : "♡";
+    const a = (Math.PI * 2 * i) / N, r = 120 + Math.random() * 70;
+    h.style.setProperty("--dx", Math.cos(a) * r + "px");
+    h.style.setProperty("--dy", Math.sin(a) * r + "px");
+    h.style.color = colors[i % colors.length];
+    h.style.animationDelay = (0.95 + Math.random() * 0.15) + "s";
+    sp.append(h);
+  }
+  setTimeout(() => sp.classList.add("beat"), 900);
+  setTimeout(() => sp.classList.add("out"), 1700);
+  setTimeout(() => sp.remove(), 2300);
+})();
 
 // ---------- service worker (agar bisa dipasang sebagai aplikasi) ----------
 if ("serviceWorker" in navigator) {
