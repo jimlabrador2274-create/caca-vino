@@ -286,8 +286,8 @@ html[data-dir="back"]::view-transition-new(root) { animation-name: vtInBack; }
 
 /* ===== intro saat aplikasi dibuka ===== */
 #splash { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #bcdfff; pointer-events: none; overflow: hidden; }
-#splash img { width: 144px; height: 144px; object-fit: cover; border-radius: 40px; box-shadow: 0 20px 44px rgba(23,50,79,.3); animation: logoIn .9s var(--spring) both; }
-#splash.beat img { animation: logoBeat .6s ease-in-out; }
+#splash img { width: min(60vw, 240px); height: min(60vw, 240px); object-fit: cover; border-radius: 28%; }
+#splash.beat img { animation: logoBeat .6s ease-in-out; box-shadow: 0 24px 50px rgba(23,50,79,.28); }
 #splash.out { animation: splashOut .5s cubic-bezier(.5, 0, .2, 1) forwards; }
 #splash.out img { animation: logoOut .5s cubic-bezier(.5, 0, 1, .5) forwards; }
 .sp-heart { position: absolute; left: 50%; top: 50%; font-size: 24px; opacity: 0; animation: spBurst .9s ease-out forwards; }
@@ -835,16 +835,16 @@ function renderUsers(snap) {
     const h = document.createElement("span");
     h.className = "sp-heart";
     h.textContent = i % 3 ? "♥" : "♡";
-    const a = (Math.PI * 2 * i) / N, r = 120 + Math.random() * 70;
+    const a = (Math.PI * 2 * i) / N, r = 170 + Math.random() * 90;
     h.style.setProperty("--dx", Math.cos(a) * r + "px");
     h.style.setProperty("--dy", Math.sin(a) * r + "px");
     h.style.color = colors[i % colors.length];
-    h.style.animationDelay = (0.95 + Math.random() * 0.15) + "s";
+    h.style.animationDelay = (0.35 + Math.random() * 0.15) + "s";
     sp.append(h);
   }
-  setTimeout(() => sp.classList.add("beat"), 900);
-  setTimeout(() => sp.classList.add("out"), 1700);
-  setTimeout(() => sp.remove(), 2300);
+  setTimeout(() => sp.classList.add("beat"), 250);
+  setTimeout(() => sp.classList.add("out"), 1100);
+  setTimeout(() => sp.remove(), 1700);
 })();
 
 // ---------- service worker (agar bisa dipasang sebagai aplikasi) ----------
