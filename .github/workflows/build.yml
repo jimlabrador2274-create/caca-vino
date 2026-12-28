@@ -57,7 +57,7 @@ jobs:
           cat > app/src/main/AndroidManifest.xml << 'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
-              <application android:label="💕" android:icon="@drawable/icon" android:theme="@style/App">
+              <application android:label="💞" android:icon="@drawable/icon" android:theme="@style/App">
                   <activity android:name=".MainActivity" android:exported="true"
                       android:windowSoftInputMode="adjustResize"
                       android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
@@ -169,6 +169,9 @@ jobs:
           if [ -f icon.png ]; then
             rm app/src/main/res/drawable/icon.xml
             cp icon.png app/src/main/res/drawable/icon.png
+            mkdir -p app/src/main/res/drawable-nodpi app/src/main/res/drawable-anydpi-v26
+            cp icon.png app/src/main/res/drawable-nodpi/foto.png
+            echo '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@android:color/black"/><foreground><inset android:drawable="@drawable/foto" android:inset="16.7%"/></foreground></adaptive-icon>' > app/src/main/res/drawable-anydpi-v26/icon.xml
           fi
       - name: Build APK
         run: gradle assembleDebug --no-daemon
