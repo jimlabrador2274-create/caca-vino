@@ -1,0 +1,171 @@
+name: Build APK Caca Vino
+on: [push, workflow_dispatch]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: "8.9"
+      - name: Tulis project Kotlin
+        run: |
+          mkdir -p app/src/main/java/id/cacavino/app app/src/main/res/drawable app/src/main/res/values
+
+          cat > settings.gradle.kts << 'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "CacaVino"
+          include(":app")
+          EOF
+
+          cat > build.gradle.kts << 'EOF'
+          plugins {
+              id("com.android.application") version "8.7.3" apply false
+              id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+          }
+          EOF
+
+          cat > app/build.gradle.kts << 'EOF'
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+          }
+          android {
+              namespace = "id.cacavino.app"
+              compileSdk = 35
+              defaultConfig {
+                  applicationId = "id.cacavino.app"
+                  minSdk = 24
+                  targetSdk = 34
+                  versionCode = 1
+                  versionName = "1.0"
+              }
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions { jvmTarget = "17" }
+          }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml << 'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application android:label="Caca Vino" android:icon="@drawable/icon" android:theme="@style/App">
+                  <activity android:name=".MainActivity" android:exported="true"
+                      android:windowSoftInputMode="adjustResize"
+                      android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/res/values/styles.xml << 'EOF'
+          <resources>
+              <style name="App" parent="android:Theme.Material.NoActionBar">
+                  <item name="android:windowBackground">@android:color/black</item>
+                  <item name="android:statusBarColor">#262624</item>
+                  <item name="android:navigationBarColor">#262624</item>
+              </style>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/drawable/icon.xml << 'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="48dp" android:height="48dp"
+              android:viewportWidth="100" android:viewportHeight="100">
+              <path android:fillColor="#262624" android:pathData="M0,0h100v100h-100z" />
+              <path android:strokeColor="#ECECEA" android:strokeWidth="10"
+                  android:pathData="M50,21a29,29 0,1 1,-0.1 0z" />
+          </vector>
+          EOF
+
+          cat > app/src/main/java/id/cacavino/app/MainActivity.kt << 'EOF'
+          package id.cacavino.app
+
+          import android.app.Activity
+          import android.content.ActivityNotFoundException
+          import android.content.Intent
+          import android.net.Uri
+          import android.webkit.ValueCallback
+          import android.webkit.WebChromeClient
+          import android.os.Bundle
+          import android.webkit.WebResourceRequest
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+
+          private const val ALAMAT = "https://jimlabrador2274-create.github.io/caca-vino/"
+
+          class MainActivity : Activity() {
+              private lateinit var web: WebView
+              private var pilihan: ValueCallback<Array<Uri>>? = null
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  web = WebView(this)
+                  web.setBackgroundColor(0xFF262624.toInt())
+                  web.settings.javaScriptEnabled = true
+                  web.settings.domStorageEnabled = true
+                  web.webViewClient = object : WebViewClient() {
+                      // link sumber dibuka di browser, bukan di dalam aplikasi
+                      override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                          if (request.url.host == "jimlabrador2274-create.github.io") return false
+                          try {
+                              startActivity(Intent(Intent.ACTION_VIEW, request.url))
+                          } catch (e: ActivityNotFoundException) {
+                          }
+                          return true
+                      }
+                  }
+                  // tombol upload foto membuka galeri / file
+                  web.webChromeClient = object : WebChromeClient() {
+                      override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
+                          pilihan?.onReceiveValue(null)
+                          pilihan = callback
+                          val intent = params.createIntent()
+                          if (params.mode == FileChooserParams.MODE_OPEN_MULTIPLE) intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                          try {
+                              startActivityForResult(intent, 1)
+                          } catch (e: ActivityNotFoundException) {
+                              pilihan = null
+                              return false
+                          }
+                          return true
+                      }
+                  }
+                  setContentView(web)
+                  web.loadUrl(ALAMAT)
+              }
+
+              @Deprecated("Deprecated in Java")
+              override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+                  super.onActivityResult(requestCode, resultCode, data)
+                  if (requestCode != 1) return
+                  val banyak = data?.clipData
+                  val hasil = if (resultCode == RESULT_OK && banyak != null) Array(banyak.itemCount) { banyak.getItemAt(it).uri }
+                      else WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+                  pilihan?.onReceiveValue(hasil)
+                  pilihan = null
+              }
+
+              @Deprecated("Deprecated in Java")
+              override fun onBackPressed() {
+                  if (web.canGoBack()) web.goBack() else super.onBackPressed()
+              }
+          }
+          EOF
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v5
+        with:
+          name: CacaVino-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
